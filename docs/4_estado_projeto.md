@@ -7,8 +7,8 @@ Atualizado em 18 de dezembro de 2026. As decisões, com data e motivo, estão em
 
 Avaliar se recuperar exemplos rotulados do treino (RAG) melhora a classificação de
 ofensividade em português brasileiro, em comparação com o mesmo LLM sem recuperação.
-Como os casos sarcásticos do HateBRXplain são poucos, um segundo experimento mede o
-mesmo efeito na detecção de ironia, com o MultiPICo em português.
+Como os casos sarcásticos do HateBRXplain são poucos, um estudo complementar curto mede
+o mesmo efeito na detecção de ironia, com o MultiPICo em português.
 
 ## Pontos fixos
 

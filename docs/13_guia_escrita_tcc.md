@@ -78,6 +78,21 @@ sua vez decorre do objetivo específico 2 do PCC.
 
 ---
 
+### Tamanho e foco do texto
+
+O TCC amplia o PCC sem mudar o tema. O que entra:
+
+- **Metodologia:** atualização do Cap. 5 do PCC com o que foi de fato usado.
+- **Resultados:** as quatro perguntas da análise final (`15_plano_experimentos_finais.md`),
+  uma subseção para cada.
+- **Ironia:** uma subseção curta, com uma tabela.
+- **Conclusão:** resposta à pergunta principal, limitações e trabalhos futuros.
+
+Variações de k e de recuperador ficam em uma única tabela. Detalhes de auditoria,
+anotação e divisão dos dados vão para apêndice ou para o repositório.
+
+---
+
 ## Parte 2 — Critérios verificáveis para o TCC pronto
 
 Cada critério pode ser checado olhando um artefato concreto — código,
@@ -117,10 +132,9 @@ arquivo, número — não por impressão subjetiva.
 
 ### 3. Método
 
-- [ ] O capítulo de metodologia declara explicitamente que o Gemini foi o
-  provedor de LLM/embeddings usado (diferente dos candidatos citados no
-  PCC), e se Pinecone/LangChain/FastAPI foram usados como no PCC ou
-  substituídos — sem silêncio sobre a divergência.
+- [ ] O capítulo de metodologia declara o LLM e os embeddings usados (Llama 3.1
+  8B Instruct local e `multilingual-e5-base`) e explica por que Pinecone e
+  LangChain foram substituídos.
 - [ ] O capítulo de metodologia explica o agrupamento por `link_post` e a
   reamostragem por publicação nos intervalos de confiança.
 - [ ] O tratamento do rótulo `incerto` de sarcasmo na análise principal
@@ -136,8 +150,7 @@ arquivo, número — não por impressão subjetiva.
   `scripts/`, `src/` ou `tests/` — verificável com `grep -rn "/home/"
   scripts/ src/ tests/` retornando vazio.
 - [ ] Nenhuma credencial, chave de API ou *token* aparece em nenhum
-  arquivo versionado — importante a partir de agora, com o cliente
-  Gemini/Pinecone entrando em cena.
+  arquivo versionado.
 - [ ] Toda função pública nova (LLM, RAG, análise por sarcasmo) tem pelo
   menos um teste que falha se a lógica de vazamento for quebrada.
 - [ ] Todo script em `scripts/` é executável isoladamente com um comando
@@ -161,7 +174,7 @@ arquivo, número — não por impressão subjetiva.
 - [ ] O conjunto de teste foi avaliado uma única vez por combinação de
   modelo final reportada no TCC. Verificável em
   `outputs/experiments/test_evaluations_ledger.jsonl`.
-- [ ] A tabela comparativa final (baseline vs. Gemini sem RAG vs. RAG) usa
+- [ ] A tabela comparativa final (TF-IDF vs. LLM sem RAG vs. RAG) usa
   a mesma partição de teste para todos os modelos.
 - [ ] O F1 da classe ofensiva é sempre a métrica principal, com
   precisão/revocação/macro-F1/matriz de confusão como complementares, na
@@ -191,7 +204,7 @@ arquivo, número — não por impressão subjetiva.
   vice-versa.
 - [ ] Nomes de modelos/ferramentas de terceiros citados no texto final
   correspondem ao que foi de fato usado — não ao que foi só cogitado no
-  PCC (ex.: Gemini, não GPT-4o-mini/Llama 3, se essa for a escolha final).
+  PCC.
 
 ### 10. Reprodutibilidade
 

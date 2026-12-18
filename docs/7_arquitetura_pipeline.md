@@ -29,9 +29,9 @@ data/raw/HateBRXplain.csv
         │
         ├──► [índice RAG: apenas split == "train"]
         │
-        ├──► [baseline Gemini sem recuperação]
+        ├──► [LLM sem recuperação]
         │
-        ├──► [RAG: recuperação + prompt + geração via Gemini]
+        ├──► [RAG: recuperação + prompt + geração pelo mesmo LLM]
         │
         └──► [avaliação final única no teste + estrato sarcástico]
 ```

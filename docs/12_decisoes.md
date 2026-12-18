@@ -587,3 +587,13 @@ Validação do MultiPICo, 200 respostas (66 irônicas), com a postagem original:
 - Sem a postagem, o RAG com k = 5 também não ajudou: 0,492 contra 0,521.
 - O prompt foi mantido: não houve rótulo único nem erro de formato.
 - Fonte: `outputs/tables/irony_validation_k.json`.
+
+## 2026-12-18 — Foco da análise final
+
+- Decisão: concentrar o TCC na ofensividade e em quatro perguntas práticas, descritas
+  em `15_plano_experimentos_finais.md`. Ironia entra como estudo complementar curto.
+- Motivo: sarcasmo e ironia são só dois entre muitos estilos de linguagem, e o escopo
+  do PCC já exclui uma avaliação geral de sarcasmo. Uma análise curta e aplicável vale
+  mais do que cobrir muitos fenômenos.
+- Nada muda nos testes: todas as condições planejadas são executadas e relatadas.
+- Registrado antes de qualquer resultado no teste.

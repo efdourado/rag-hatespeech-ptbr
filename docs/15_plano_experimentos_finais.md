@@ -65,6 +65,23 @@ postagens. Mesmo critério de 6 pontos.
   e predições do teste não orientaram escolhas. Oito pares sorteados do conjunto
   foram lidos na inspeção inicial e podem incluir itens do teste.
 
+## Análise final
+
+Fixada antes dos testes. O foco do trabalho é a ofensividade em português brasileiro;
+a análise responde a quatro perguntas úteis para quem faz moderação:
+
+1. **RAG ajuda?** Diferença de F1 ofensivo entre RAG e o mesmo LLM sem recuperação.
+2. **O que muda na prática?** A cada 100 comentários ofensivos, quantos deixam de ser
+   perdidos; a cada 100 não ofensivos, quantos alarmes falsos aparecem.
+3. **Os *rationales* ajudam?** RAG com e sem *rationales*, e leitura de uma amostra
+   das justificativas geradas.
+4. **Onde o sistema ainda erra?** Leitura de uma amostra sorteada dos erros, agrupados
+   em poucos tipos, com exemplos.
+
+As perguntas 1 e 2 e a parte numérica da 3 usam o teste inteiro. A ironia é um estudo
+complementar: uma tabela e um parágrafo de discussão, para mostrar até onde o resultado
+principal se estende. Outros fenômenos de linguagem ficam como trabalhos futuros.
+
 ## Análise qualitativa
 
 Os 11 casos sarcásticos da validação do HateBRXplain serão discutidos como exemplos,
