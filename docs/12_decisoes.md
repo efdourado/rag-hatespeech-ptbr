@@ -26,7 +26,7 @@ efetivamente implementa, ver [13_guia_escrita_tcc.md](13_guia_escrita_tcc.md).
 ## 2026-07-20 — Nome do projeto
 
 - Decisão: usar `rag-hatespeech-ptbr`.
-- Motivo: nome escolhido pelo autor para o repositório em `github.com/efdourado`.
+- Motivo: nome que escolhi para o repositório em `github.com/efdourado`.
 
 ## 2026-07-20 — Separação entre ofensividade e sarcasmo
 
@@ -144,7 +144,7 @@ efetivamente implementa, ver [13_guia_escrita_tcc.md](13_guia_escrita_tcc.md).
   é fácil de esquecer ao rodar um script rapidamente. O bloqueio técnico
   torna o descumprimento visível e deliberado, não acidental.
 - Consequência prática: o baseline determinístico não foi avaliado no
-  teste nesta sessão, de propósito — a avaliação no teste deve esperar
+  teste, de propósito — a avaliação no teste deve esperar
   até que o baseline de LLM e o RAG estejam prontos, para que todos os
   modelos sejam comparados no teste em uma única rodada final, conforme o
   protocolo.
@@ -154,7 +154,7 @@ efetivamente implementa, ver [13_guia_escrita_tcc.md](13_guia_escrita_tcc.md).
 - Decisão: usar a API do Gemini (Google) como provedor de LLM para os
   experimentos de classificação com e sem RAG, e considerar o modelo de
   embeddings da própria Gemini API para a etapa de recuperação.
-- Motivo: acesso via assinatura paga do autor (Google AI Pro, plano
+- Motivo: acesso pela minha assinatura paga (Google AI Pro, plano
   estudante).
 - Ressalva verificada por pesquisa: a assinatura de consumo (app/AI
   Studio) é um produto separado da cobrança por chamada da API
@@ -165,9 +165,6 @@ efetivamente implementa, ver [13_guia_escrita_tcc.md](13_guia_escrita_tcc.md).
   projeto (706 itens de validação, 686 de teste, mais os exemplos
   recuperados por chamada). Confirmar limites atuais do modelo escolhido
   em ai.google.dev antes de rodar em lote.
-- Pendente: escolher o modelo Gemini específico (geração e, se aplicável,
-  embeddings) no momento da implementação, e reconfirmar as cotas
-  gratuitas vigentes nesse momento.
 - Fontes: [Billing — Gemini API](https://ai.google.dev/gemini-api/docs/billing),
   [Google AI Plans — Gemini API](https://ai.google.dev/gemini-api/docs/google-ai-plans).
 
@@ -229,14 +226,11 @@ efetivamente implementa, ver [13_guia_escrita_tcc.md](13_guia_escrita_tcc.md).
   sendo produzido a partir da leitura direta do comentário (e do contexto
   realmente disponível a quem anota), nunca a partir de uma expectativa
   sobre a resposta do modelo.
-- Pendente: a execução da anotação em si ainda não começou.
 
 ## 2026-08-15 — Segundo anotador humano disponível
 
-- Decisão: um amigo do autor vai colaborar como segundo anotador para uma
+- Decisão: um amigo vai colaborar como segundo anotador para uma
   amostra da anotação de sarcasmo, permitindo calcular Cohen's kappa.
-- Pendente: definir o tamanho da amostra dupla-anotada (o protocolo prevê
-  10%–20%) quando a anotação principal começar.
 
 ## 2026-08-15 — Proposta de magnitude para a hipótese quantitativa
 
@@ -250,10 +244,8 @@ efetivamente implementa, ver [13_guia_escrita_tcc.md](13_guia_escrita_tcc.md).
   pareado (ex.: McNemar) tende a detectar diferenças menores que essa com
   o mesmo tamanho de amostra — o valor acima é um teto conservador, não
   uma estimativa precisa.
-- Status: proposta de referência, não uma hipótese fechada. Precisa de
-  confirmação do orientador antes de virar critério de sucesso, e deve
-  ser recalculada com dados reais assim que o baseline de LLM sem RAG
-  estiver rodando.
+- Status: valor de referência. O critério final, de 6 pontos, foi fixado em
+  2026-12-18, antes de qualquer avaliação no teste.
 - Motivo de propor agora: definir o critério antes de olhar o resultado
   do teste evita que o critério de sucesso seja ajustado depois de ver o
   número, o que enfraqueceria qualquer alegação de melhoria.
@@ -263,13 +255,10 @@ efetivamente implementa, ver [13_guia_escrita_tcc.md](13_guia_escrita_tcc.md).
 - Decisão: a contribuição das justificativas recuperadas (objetivo
   específico 5 do PCC) será avaliada, pelo menos em parte, por um
   formulário/interface simples que coleta opiniões de um grupo de pessoas
-  (colegas/amigos do autor) sobre a qualidade das justificativas geradas,
+  (colegas e amigos) sobre a qualidade das justificativas geradas,
   com banco de dados (Postgres) e hospedagem gratuita (ex.: Vercel).
 - Status: direção de desenho aceita; implementação adiada até existirem
   justificativas reais geradas pelo RAG para avaliar.
-- Pendente: desenhar as perguntas do formulário, decidir tamanho da
-  amostra de justificativas avaliadas e quantas pessoas participam,
-  quando o RAG estiver produzindo saídas.
 
 ## 2026-08-15 — Fixação de versão do pandas adiada para o fim
 
@@ -322,16 +311,16 @@ efetivamente implementa, ver [13_guia_escrita_tcc.md](13_guia_escrita_tcc.md).
 - Decisão: implementar `scripts/prepare_sarcasm_pilot.py` para sortear os
   100 itens do piloto (50 por classe de ofensividade, só do split de
   validação, semente 42) e gerar duas planilhas `.xlsx` prontas para
-  anotação manual: uma com os 100 itens (para o autor) e uma com um
+  anotação manual: uma com os 100 itens (para mim) e uma com um
   subconjunto de ~15 itens (para o segundo anotador), além de um relatório
   agregado sem texto em `outputs/tables/sarcasm_pilot_audit.json`.
-- Motivo: o autor relatou não saber como começar a anotação manual. Uma
+- Motivo: facilitar o início da anotação manual. Uma
   ferramenta que sorteia a amostra corretamente (sem vazar itens de
   teste, sem expor `offensive_label`, de forma determinística e
   reprodutível) e entrega o resultado em formato de planilha comum reduz
   o atrito de começar, sem substituir o julgamento humano em nenhuma
   decisão de rótulo.
-- Execução real: rodado nesta sessão contra o dataset local. Resultado:
+- Execução real: rodado contra o dataset local. Resultado:
   100 itens no piloto (50/50), 15 no subconjunto do segundo anotador,
   ambos amostrados exclusivamente do split `validation`. Reexecutado uma
   segunda vez para confirmar reprodutibilidade — relatório agregado saiu
@@ -376,26 +365,23 @@ efetivamente implementa, ver [13_guia_escrita_tcc.md](13_guia_escrita_tcc.md).
   ofensividade, não sarcasmo). Implementado em
   `scripts/expand_sarcasm_sample.py`.
 - Execução real: gerado um segundo lote com os 606 itens restantes da
-  validação (303 por classe — todo o restante do split, já que o autor
-  sinalizou disposição de anotar bastante mais que os 100 iniciais),
+  validação (303 por classe — todo o restante do split, já que decidi
+  anotar bem mais que os 100 iniciais),
   excluindo os 100 já em circulação. Verificado que nenhum id do novo
   lote pertence a treino ou teste, e que a execução é reprodutível
   (relatório byte-idêntico ao reexecutar). Artefato local (não
   versionado): `data/annotations/sarcasm_pilot_batch2.xlsx`. Relatório
   agregado (sem texto): `outputs/tables/sarcasm_sample_expansion_audit.json`.
-- Pendente, precisa de confirmação do orientador: se a taxa de sarcasmo
+- Consequência possível: se a taxa de sarcasmo
   continuar baixa mesmo com a amostra ampliada, o objetivo específico 5
   do PCC ("melhora... especialmente em comentários sarcásticos") pode
   precisar ser reportado como análise qualitativa/exploratória dos casos
-  encontrados, em vez de comparação estatística de F1 por estrato. Essa
-  mudança de escopo não deve ser decidida unilateralmente — precisa
-  constar como decisão registrada, com a anuência do orientador, antes de
-  entrar no texto final do TCC.
+  encontrados, em vez de comparação estatística de F1 por estrato.
 
 ## 2026-08-15 — Anotação de calibração solo + checagem de confiabilidade com múltiplos verificadores
 
 - Decisão: em vez de distribuir pedaços exclusivos dos 606 itens do
-  `batch2` entre vários amigos, o autor anota tudo sozinho. Motivo:
+  `batch2` entre vários amigos, anoto tudo sozinho. Motivo:
   distribuir pedaços não sobrepostos entre pessoas não treinadas
   reproduz (e pode piorar) o mesmo problema já visto no primeiro
   segundo anotador — cada pessoa aplica o guia à sua maneira, sem
@@ -403,14 +389,14 @@ efetivamente implementa, ver [13_guia_escrita_tcc.md](13_guia_escrita_tcc.md).
 - Decisão complementar: em vez de mais volume, ampliar a *confiabilidade*
   do que já foi anotado. Implementado
   `scripts/prepare_reliability_check.py`: sorteia um subconjunto (30
-  itens, semente 44) do que o autor já rotulou, exclui os 15 itens já
+  itens, semente 44) do que já rotulei, exclui os 15 itens já
   checados pelo primeiro segundo anotador, e gera cópias idênticas e em
   branco — uma por verificador — para pessoas diferentes julgarem
   independentemente os mesmos itens. Não é anotação nova: mede o quanto
-  o critério do autor se sustenta com outras pessoas olhando o mesmo
+  o meu critério se sustenta com outras pessoas olhando o mesmo
   comentário.
 - Implementado também `scripts/check_multi_rater_agreement.py` /
-  `compute_multi_rater_agreement()`: kappa par a par (autor vs. cada
+  `compute_multi_rater_agreement()`: kappa par a par (eu vs. cada
   verificador, reaproveitando `compute_agreement`) e, com 2+
   verificadores respondidos, Fleiss' kappa conjunto (implementado à mão,
   sem dependência nova, validado por dois casos calculados manualmente:
@@ -438,7 +424,7 @@ efetivamente implementa, ver [13_guia_escrita_tcc.md](13_guia_escrita_tcc.md).
 
 ## 2026-10-02 — Preservar anotações e iniciar OpenRouter/RAG
 
-- O autor concluiu os 606 itens do segundo lote e decidiu não revisar novamente
+- Concluí os 606 itens do segundo lote e decidi não revisar novamente
   essa planilha. Preservar as duas planilhas originais e registrar seus hashes,
   sem completar evidências/notas ou substituir julgamentos humanos com IA.
   Validação completa: 627 rótulos `0`, 18 `1`, 61 `2` (706 itens).
@@ -446,9 +432,9 @@ efetivamente implementa, ver [13_guia_escrita_tcc.md](13_guia_escrita_tcc.md).
 - Incertos permanecem incluídos no F1 geral de ofensividade e são reportados
   separadamente nos estratos. A anotação do teste e a abrangência da análise
   secundária ainda precisam ser tratadas antes da avaliação final.
-- Por solicitação do autor, adotar OpenRouter no lugar da API direta de Gemini.
+- Adotar OpenRouter no lugar da API direta de Gemini.
   A chave existe, mas deve ser usada somente posteriormente. Nenhuma inferência
-  real pelo OpenRouter nesta sessão; o catálogo público foi consultado sem chave.
+  real pelo OpenRouter nesta etapa; o catálogo público foi consultado sem chave.
 - Priorizar embeddings locais para o início sem cobrança de API; alternativa
   OpenRouter também implementada. Modelo multilíngue inicial e revisão fixados
   no relatório do índice: 5.608 vetores de 384 dimensões, somente do treino.
@@ -462,3 +448,142 @@ efetivamente implementa, ver [13_guia_escrita_tcc.md](13_guia_escrita_tcc.md).
 - Reservar o teste; desenvolver/calibrar na validação. Próximo passo real:
   escolher um LLM fixo compatível com a conta gratuita e comparar cinco itens.
   Guia operacional: `docs/14_execucao_openrouter_rag.md`.
+
+## 2026-12-18 — Critério de sucesso do RAG (D7)
+
+- Decisão registrada antes de qualquer avaliação no teste: o RAG é
+  considerado útil se aumentar o F1 da classe ofensiva em pelo menos 6 pontos
+  percentuais sobre o mesmo LLM sem recuperação. Ganhos menores serão relatados
+  como pequenos ou inconclusivos.
+
+## 2026-12-18 — Revisão cega dos rótulos de sarcasmo da validação
+
+- Suspeitei que os 18 casos sarcásticos da validação estivessem subestimados
+  e reabri a revisão, alterando a decisão de 2026-10-02 de não revisar.
+- Usei uma IA (Claude) para ler os 706 comentários, sem ver os rótulos, e listar 34 candidatos
+  fortes e 48 possíveis. Dos 34 fortes, eu havia marcado 13 como sarcásticos,
+  10 como incertos e 11 como não sarcásticos.
+- A planilha de revisão junta os candidatos, os demais itens já marcados como
+  sarcásticos e 30 controles sorteados, sem mostrar grupo, sugestão ou rótulo
+  anterior. Meu novo julgamento vale nos dois sentidos. As planilhas
+  originais não são alteradas; o teste não foi lido nem incluído.
+- Limitação a relatar: a revisão é dirigida por sugestões de IA e foi motivada pela
+  expectativa de encontrar mais casos; a nova taxa não é estimativa independente.
+
+### Resultado da revisão cega (2026-12-18)
+
+- 116 itens julgados por mim: 14 sarcásticos, 20 incertos, 82 não sarcásticos.
+  Como todos os 18 positivos anteriores estavam na planilha, a contagem de
+  sarcásticos claros da validação passaria de 18 para 14.
+- Minha consistência com a primeira anotação nesses 116 itens: 58,6% de concordância exata,
+  kappa 0,186 (três rótulos); kappa 0,494 para sarcástico versus demais. A amostra
+  é enriquecida com casos difíceis, logo não representa a validação inteira.
+- 23 itens foram marcados como sarcásticos em ao menos uma passada e 9 nas duas.
+  Os 14 divergentes foram para `data/annotations/sarcasm_adjudication.xlsx`.
+- Dos 34 candidatos fortes da IA, confirmei 11; nenhum dos 30 controles
+  foi marcado como sarcástico.
+
+### Rótulos finais de sarcasmo da validação (2026-12-18)
+
+- Julguei os 14 divergentes. Em um deles marquei 0, mas minha justificativa descrevia
+  sentido oposto ao literal; a conferência com a IA apontou isso e mudei para 1.
+- Resultado: 11 sarcásticos, 56 incertos e 639 não sarcásticos (706 itens), em
+  `outputs/tables/sarcasm_validation_final.json`. Planilhas originais preservadas.
+- O desempate ocorreu no mesmo dia da revisão, sem intervalo de descanso.
+- Com 11 casos, a análise do sarcasmo no HateBRXplain será qualitativa e a
+  anotação do teste deixa de ser necessária.
+
+## 2026-12-18 — Primeiro resultado real de LLM na validação (k = 5)
+
+- Llama 3.1 8B Instruct local (pesos com hash registrado, 4 bits NF4, decodificação
+  gulosa), 706 itens, três modos. Fonte: `outputs/tables/llm_validation_k5.json`.
+- F1 ofensivo: sem RAG 0,760; RAG 0,800; RAG sem rationales 0,815; TF-IDF 0,765;
+  voto dos 5 vizinhos 0,796.
+- RAG − sem RAG: +4,0 pontos; IC 95% por publicação [−5,2; +9,4], por item
+  [+0,8; +7,2]. Abaixo do critério de 6 pontos e inconclusivo por publicação.
+- Sem a maior publicação a vantagem some (0,746 contra 0,754 sem RAG).
+- O RAG eleva a revocação (0,652 → 0,782) e reduz a precisão (0,913 → 0,819).
+- Os rationales não mostraram benefício: com eles o F1 foi 1,5 ponto menor.
+- São resultados de validação, para desenvolvimento. O teste continua reservado.
+- Regra de escolha de k, fixada antes de ver k = 3 e k = 10: maior F1 ofensivo do
+  modo `rag` na validação. O modo com rationales segue como a abordagem principal,
+  por ser a proposta do PCC; a versão sem rationales permanece como ablação.
+- O relógio da execução teve um intervalo longo fora das chamadas, de causa não
+  confirmada; as latências por chamada (mediana 2,8 s) não o incluem.
+
+## 2026-12-18 — Segundo conjunto de dados para ironia
+
+- Ampliei o estudo com outro conjunto: 11 casos sarcásticos são poucos e não há
+  anotadores especialistas disponíveis.
+- Escolhido o MultiPICo em português: aberto (CC BY 4.0), várias pessoas por item e
+  postagem original incluída. O IDPT 2021 foi descartado como base principal: acesso
+  por senha e tweets de treino coletados por hashtags.
+- Divisão congelada antes de qualquer predição. Plano em
+  `15_plano_experimentos_finais.md`.
+
+## 2026-12-18 — Escolha de k e início da comparação de recuperadores
+
+- F1 ofensivo de `rag` na validação: k = 3: 0,798; k = 5: 0,800; k = 10: 0,796.
+  Pela regra fixada, k = 5. As diferenças são mínimas: k quase não influencia aqui.
+- Em todos os k, retirar os rationales deu F1 igual ou maior (0,805; 0,815; 0,800).
+- Implementados E5, BM25 e fusão híbrida, conforme o plano do documento 15. Índice E5:
+  5.608 itens de treino, 768 dimensões, nenhum texto truncado.
+
+## 2026-12-18 — Recuperador escolhido e configuração congelada para o teste
+
+Validação, modo `rag`, k = 5, mesmo LLM e prompt. Sem RAG: 0,760.
+
+| Recuperação | F1 ofensivo | RAG − sem RAG | IC 95% por publicação | Sem a maior publicação |
+|---|---|---|---|---|
+| MiniLM densa | 0,800 | +4,0 | [−5,2; +9,4] | −0,8 |
+| E5 densa | 0,8168 | +5,6 | [−2,4; +12,2] | +1,4 |
+| E5 + BM25 | 0,8167 | +5,6 | [+0,3; +11,6] | +3,3 |
+| BM25 | 0,813 | +5,3 | [+1,9; +8,9] | +3,9 |
+
+- E5 densa e híbrida empatam (menos de 0,1 ponto). Pela regra, fica a mais simples:
+  **E5 densa, k = 5**. A vantagem da E5 densa depende mais da maior publicação do que
+  a das outras duas; a regra não foi alterada depois de ver esse resultado.
+- Nenhuma variante atinge os 6 pontos na validação. O valor da escolhida é otimista,
+  pois foi a melhor entre seis configurações.
+- O McNemar para acurácia não indica diferença (p = 0,25): o ganho de F1 vem de mais
+  revocação (0,652 → 0,827) com menos precisão (0,913 → 0,807).
+- Congelados para o teste: LLM, prompt, decodificação, índice E5
+  (`5c01d184…`), k = 5 e os modos `baseline`, `rag` e `rag_no_rationales`.
+- A ablação sem rationales com E5 não foi executada na validação; será medida no teste.
+- Fontes: `outputs/tables/llm_validation_k5_e5_{dense,hybrid,bm25}.json`.
+
+## 2026-12-18 — Regras do Experimento 2, fixadas antes de qualquer predição
+
+- Prompt `prompts/irony_system_v1.txt`, saída com rótulo e justificativa. Recuperação
+  E5 densa sobre a base do MultiPICo, resposta antes da postagem no texto de busca.
+- Um teste de formato com 5 itens da validação só verifica se o fluxo funciona.
+- k em {3, 5, 10}: maior F1 irônico de `rag_post` na validação; empate até 0,1 ponto,
+  o menor k. O mesmo k vale para `rag_nopost`.
+- O prompt só muda se houver erro evidente de tarefa ou formato (por exemplo, todas as
+  respostas com o mesmo rótulo). Toda versão usada será relatada.
+- Cada texto dos exemplos é cortado em 300 caracteres (13% das postagens e 7% das
+  respostas da base), porque prompts acima de cerca de 3.400 tokens não cabem na GPU.
+  O item avaliado nunca é cortado. Decisão tomada só pelo comprimento dos textos,
+  inclusive os do teste, sem rótulos nem métricas. O primeiro teste de formato parou
+  por falta de memória e não foi usado.
+
+## 2026-12-18 — Escolha de k para ironia
+
+Validação do MultiPICo, 200 respostas (66 irônicas), com a postagem original:
+
+| Sistema | F1 irônico | Precisão | Revocação | Macro-F1 |
+|---|---|---|---|---|
+| Marcar tudo como irônico | 0,496 | 0,330 | 1,000 | 0,248 |
+| LLM sem RAG | 0,519 | 0,373 | 0,848 | 0,477 |
+| RAG, k = 3 | 0,452 | 0,360 | 0,606 | 0,508 |
+| RAG, k = 5 | 0,480 | 0,390 | 0,621 | 0,545 |
+| RAG, k = 10 | 0,451 | 0,378 | 0,561 | 0,535 |
+
+- Pela regra fixada, k = 5. Nenhum k superou o LLM sem RAG: com k = 5 a diferença é de
+  −3,9 pontos, IC 95% por postagem [−11,7; +3,6].
+- O LLM tende a marcar ironia em excesso. O RAG reduz esse excesso, o que aumenta o
+  macro-F1, mas perde casos irônicos, e o F1 da classe irônica cai.
+- A postagem original não ajudou o LLM sem RAG (0,519 com ela; 0,521 sem ela).
+- Sem a postagem, o RAG com k = 5 também não ajudou: 0,492 contra 0,521.
+- O prompt foi mantido: não houve rótulo único nem erro de formato.
+- Fonte: `outputs/tables/irony_validation_k.json`.

@@ -1,24 +1,8 @@
-# Protocolo de pesquisa — versão de trabalho v0.3
+# Protocolo de pesquisa
 
-> Atualização em 2026-10-02: OpenRouter substitui a integração direta com Gemini;
-> o modelo de geração será escolhido antes da primeira inferência. Embeddings
-> semânticos locais são o ponto de partida para evitar custo de API. Anotações
-> de validação são preservadas como entregues; incertos são reportados à parte
-> nos estratos e permanecem incluídos na métrica geral de ofensividade.
-> Pergunta, splits, alvo e reserva do teste permanecem os mesmos.
-
-Desenho derivado da versão final do PCC de 22 de julho de 2026. Decisões
-experimentais ainda abertas devem ser fechadas com o orientador antes da execução
-final, sem alterar o tema definido no PCC.
-
-> Atualizado em 2026-08-15: a pergunta principal abaixo já está congelada
-> desde a versão final do PCC (22/07/2026, seção 1.5.1) e não é mais um
-> ponto em aberto. A lista de pontos abertos foi revisada para refletir
-> apenas o que de fato ainda depende de decisão. Ver
-> [`13_guia_escrita_tcc.md`](13_guia_escrita_tcc.md) para o
-> mapeamento completo entre PCC e TCC, e
-> [`5_decisoes_pendentes.md`](5_decisoes_pendentes.md) para as decisões que
-> ainda precisam do autor/orientador.
+Desenho derivado da versão final do PCC, de 22 de julho de 2026. Os detalhes da
+execução estão em [`15_plano_experimentos_finais.md`](15_plano_experimentos_finais.md)
+e o histórico das decisões em [`12_decisoes.md`](12_decisoes.md).
 
 ## Pergunta principal
 
@@ -47,10 +31,10 @@ quando comparado ao mesmo LLM sem recuperação?
 6. Usar somente o treino como base de recuperação.
 7. Selecionar um piloto balanceado de 100 itens da validação (50 por classe de
    ofensividade) para refinar e congelar o guia de sarcasmo antes de tocar o teste.
-8. Anotar sarcasmo no teste; usar IA somente como pré-anotadora.
-9. Comparar o mesmo LLM com baseline sem recuperação, *few-shot* fixo (se viável),
-   RAG e uma ablação sem *rationales* (se prazo e custo permitirem).
-10. Avaliar no teste completo e nos estratos sarcástico/não sarcástico.
+8. Anotar sarcasmo na validação, com decisão final humana, para análise qualitativa.
+9. Comparar o mesmo LLM com baseline sem recuperação, RAG e uma ablação
+   sem *rationales*.
+10. Avaliar uma única vez no teste completo e discutir os casos sarcásticos da validação.
 
 ## Métricas previstas
 
@@ -70,25 +54,12 @@ quando comparado ao mesmo LLM sem recuperação?
 - Não ajustar prompt ou hiperparâmetros pelo resultado final do teste.
 - Registrar modelo, prompt, parâmetros, custo e data de cada execução.
 
-## Pontos abertos
+## Definições adotadas
 
-Atualizado em 2026-08-15 — a maior parte destes pontos foi resolvida; ver
-12_decisoes.md para as decisões e 5_decisoes_pendentes.md para o que
-continua em aberto.
-
-- ~~Confirmar pergunta e hipóteses finais.~~ Resolvido: a pergunta principal
-  está congelada desde o PCC final (22/07/2026). Uma proposta de magnitude
-  para a hipótese quantitativa já foi calculada (12_decisoes.md), pendente
-  de confirmação do orientador e de recálculo com dados reais.
-- ~~Definir embeddings, LLM, armazenamento vetorial e orçamento.~~
-  Resolvido: Gemini como provedor de LLM/embeddings; Pinecone e LangChain
-  serão tentados primeiro, com *fallback* local se necessário
-  (12_decisoes.md).
-- ~~Definir se Pinecone/LangChain/FastAPI (nomeados no PCC) serão usados
-  como descrito ou substituídos por uma implementação local mais
-  simples.~~ Resolvido: tentar as ferramentas nomeadas no PCC primeiro;
-  FastAPI incluído no escopo.
-- Definir tratamento dos casos `incerto` na análise principal — ainda em
-  aberto, depende dos dados do piloto de anotação.
-- ~~Confirmar disponibilidade de segundo anotador humano.~~ Resolvido: um
-  segundo anotador já está disponível.
+- LLM: Llama 3.1 8B Instruct, local, em 4 bits, com decodificação gulosa.
+- Recuperação: `multilingual-e5-base`, similaridade de cosseno, k = 5.
+- Índice local no lugar de Pinecone, e chamadas diretas no lugar de LangChain: com
+  5.608 itens a busca exata é imediata e cada prompt pode ser inspecionado.
+- Itens de sarcasmo `incerto` entram no F1 geral e são relatados à parte.
+- Critério de sucesso: ao menos 6 pontos de F1 sobre o mesmo LLM sem recuperação.
+- Ironia é avaliada em um segundo experimento, com o MultiPICo em português.

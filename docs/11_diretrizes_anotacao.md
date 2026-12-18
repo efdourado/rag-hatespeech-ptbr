@@ -43,14 +43,13 @@ operacional única. Casos limítrofes serão discutidos durante o piloto.
 2. Anotar sem consultar a sugestão da IA.
 3. Comparar discordâncias, registrar exemplos e revisar este guia.
 4. Congelar uma versão do guia antes da anotação principal.
-5. Submeter 10% a 20% a segundo anotador humano independente (já
-   confirmado — ver 12_decisoes.md, "Segundo anotador humano disponível").
+5. Submeter 10% a 20% a segundo anotador humano independente.
 
 O piloto de calibração não poderá usar itens do teste. Após o congelamento do guia,
 os rótulos do teste serão produzidos sem novas mudanças nas regras motivadas pelos
 resultados experimentais.
 
-## Passo a passo do piloto (planilhas já geradas)
+## Passo a passo do piloto
 
 1. Gerar (ou regerar) as planilhas:
 
@@ -64,7 +63,7 @@ resultados experimentais.
 
    - `sarcasm_pilot.xlsx` — os 100 itens (50 ofensivos, 50 não ofensivos,
      sorteados só do conjunto de validação, nunca do teste). É a planilha
-     que você preenche.
+     principal.
    - `sarcasm_pilot_second_annotator.xlsx` — um subconjunto de ~15 itens
      (mesmos `id`s de 15 linhas do arquivo principal), para o segundo
      anotador preencher de forma independente.
@@ -88,25 +87,20 @@ resultados experimentais.
 3. Anote linha por linha, na ordem que preferir, sem pular a leitura de
    nenhum comentário. Não consulte nada além do próprio texto do
    comentário — nem o rótulo de ofensividade (que nem está na planilha),
-   nem qualquer sugestão de IA (não existe pré-anotação de IA implementada
-   ainda), nem o que você acha que um classificador diria.
+   nem qualquer sugestão de IA, nem o que um classificador diria.
 
 4. Salve o arquivo (`Ctrl+S`/`Cmd+S`) periodicamente — pode anotar aos
    poucos, não precisa terminar tudo de uma vez.
 
 5. Para o segundo anotador: envie `sarcasm_pilot_second_annotator.xlsx`
-   para o seu amigo (e-mail, Drive, WhatsApp — como preferir; é um
-   arquivo local, não tem nada automatizado de envio). Ele preenche a
-   coluna `human_sarcasm_label` de forma independente, sem ver as suas
+   ao segundo anotador. Ele preenche a
+   coluna `human_sarcasm_label` de forma independente, sem ver as minhas
    respostas para os mesmos itens.
 
 6. Quando as duas planilhas estiverem preenchidas, isso vira insumo para:
    revisar discordâncias e ajustar este guia (passo 3 do procedimento
    acima), calcular Cohen's kappa entre as duas anotações do subconjunto
-   comum, e só depois congelar o guia para anotar o teste. O código para
-   calcular a concordância e consolidar as respostas ainda não existe —
-   é o próximo passo depois que houver planilhas preenchidas para
-   processar.
+   comum (`scripts/check_annotation_agreement.py`) e congelar o guia.
 
 Não é preciso "enviar" a planilha principal para lugar nenhum: ela fica
 local, em `data/annotations/`, e o próprio repositório já a mantém fora do

@@ -6,17 +6,15 @@ pode entrar no índice de recuperação, direta ou indiretamente.
 
 ## Progresso
 
-| Etapa | Estado em 15 de agosto de 2026 |
+| Etapa | Estado |
 |---|---|
 | 0 — aquisição e proveniência | concluída |
 | 1 — contrato e auditoria | concluída |
 | 2 — IDs, duplicatas e derivados | concluída; nenhuma duplicata encontrada |
 | 3 — partições congeladas | concluída com agrupamento por `link_post` |
-| 4 — piloto de sarcasmo | pendente (tarefa humana, não delegável) |
+| 4 — anotação de sarcasmo da validação | concluída (706 itens) |
 
-Ver também `4_estado_projeto.md` para o estado completo do projeto,
-incluindo o que está além destas quatro etapas (baseline determinístico já
-implementado; ver "O que vem depois" abaixo).
+Ver também `4_estado_projeto.md`.
 
 ## Etapa 0 — aquisição e proveniência
 
@@ -110,29 +108,11 @@ orientação institucional.
 **Concluída quando:** o guia foi calibrado, os desacordos foram documentados e está
 definido como os rótulos `incerto` entram ou não na análise.
 
-## O que vem depois
+## Sequência após os dados
 
-Com as etapas anteriores aprovadas, a sequência técnica é:
+1. Baseline TF-IDF + regressão logística: F1 ofensivo de 0,7646 na validação.
+2. Mesmo LLM sem recuperação.
+3. Índice construído só com o treino; recuperador e `top-k` escolhidos na validação.
+4. Execução única no teste.
 
-1. ~~baseline determinístico de classificação~~ — **concluído em
-   2026-08-15**: TF-IDF + regressão logística, `scripts/run_baseline.py`,
-   F1 da classe ofensiva de 0,7646 na validação
-   (`outputs/tables/baseline_validation.json`). Ver `12_decisoes.md`.
-2. baseline do mesmo LLM sem recuperação — provedor já decidido (Gemini,
-   ver `12_decisoes.md`), falta implementar;
-3. escolha e avaliação do modelo de embeddings no conjunto de validação —
-   idem;
-4. índice construído exclusivamente com treino;
-5. RAG com `top-k` definido na validação;
-6. execução única da avaliação final no teste e análise separada do estrato
-   sarcástico.
-
-Ver `7_arquitetura_pipeline.md` para o desenho detalhado de cada um
-destes componentes.
-
-Pinecone e LangChain serão tentados primeiro (o plano gratuito do Pinecone
-comporta a escala do projeto; LangChain não tem custo). Uma implementação
-local mais simples fica como alternativa se alguma das duas ferramentas se
-mostrar um obstáculo real na prática — ver `12_decisoes.md`. FastAPI está
-incluído no escopo, para depois que o pipeline de experimentos estiver
-pronto.
+Os resultados estão em `12_decisoes.md` e `4_estado_projeto.md`.

@@ -1,23 +1,25 @@
-# Execução de LLM e RAG — 2 de outubro de 2026
+# Execução de LLM e RAG
 
-Este é o ponto de retomada atual. OpenRouter substitui a integração direta com
-Gemini; o modelo de geração ainda será escolhido antes da primeira inferência.
+Como executar o Experimento 1. Os resultados usam o LLM local; o OpenRouter continua
+disponível como alternativa.
 
-## Fase atual
+## LLM local
 
-Dados auditados, splits congelados (5.608 treino / 706 validação / 686 teste) e
-baseline TF-IDF + regressão logística concluídos. O F1 ofensivo de 0,7646 é da
-validação do baseline estatístico, não do LLM ou do RAG.
+Requer GPU com 6 GB, `transformers`, `bitsandbytes`, `accelerate`, `xgrammar` e os
+pesos do Llama 3.1 8B Instruct. O índice E5 é gerado por `build_retrieval_index`.
 
-O autor anotou toda a validação: 627 não sarcásticos, 18 sarcásticos e 61 incertos.
-As planilhas serão preservadas como entregues, por decisão do autor. Evidências
-e notas incompletas e concordância limitada do piloto são limitações a relatar,
-não impedimentos para implementar o sistema. A anotação de sarcasmo do teste
-permanece pendente. Análises por sarcasmo na validação são exploratórias e não
-equivalem à análise final do teste prevista no PCC.
+```bash
+python scripts/run_llm_experiment.py data/raw/HateBRXplain.csv --live \
+  --local-model-dir CAMINHO_DO_MODELO --model meta-llama/Llama-3.1-8B-Instruct \
+  --tolerate-format-issues --embedding-backend local \
+  --embedding-model intfloat/multilingual-e5-base \
+  --index data/interim/train_index_e5_base.npz --retriever dense --top-k 5 \
+  --modes baseline rag rag_no_rationales --limit 0 --max-api-requests 3000 \
+  --run-dir outputs/experiments/NOME
+```
 
-Pipeline implementado e índice semântico real de treino gerado. A chave OpenRouter
-será usada depois; nenhuma classificação real por API foi feita nesta etapa.
+O Experimento 2 usa `scripts/run_irony_experiment.py`. Em ambos, repetir o comando com
+o mesmo `--run-dir` continua de onde parou.
 
 ## Componentes
 
@@ -31,11 +33,6 @@ será usada depois; nenhuma classificação real por API foi feita nesta etapa.
   retira somente os rationales dos mesmos exemplos recuperados.
 - Execuções retomáveis, com configuração/hashes, IDs, predições, vizinhos e métricas.
 - FastAPI local: `/health`, `/classify` e documentação interativa `/docs`.
-
-Pinecone e LangChain ainda não foram integrados. O índice local é a referência
-funcional desta etapa; migrar/adicionar serviços exige preservar os controles
-experimentais. Não houve tentativa de conta Pinecone nem comparação empírica
-entre os índices. As decisões históricas não devem ser lidas como implementação.
 
 ## Verificar sem chave
 
@@ -67,14 +64,14 @@ OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 python -m scripts.build_retrieval_index \
 Aqui, `--live` significa embeddings reais; `--embedding-backend local` dispensa
 chave/API. Os pesos públicos são baixados na primeira execução para
 `data/interim/model_cache/`. O índice fica em `data/interim/train_index.npz`, com
-auditoria ao lado; ambos fora do Git. Este índice já foi gerado nesta sessão.
+auditoria ao lado; ambos fora do Git.
 
-Modelo inicial: `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`,
+Primeiro modelo testado: `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`,
 revisão `e8f8c211226b894fcb81acc59f3b34ba3efd5f42`, 384 dimensões, CPU,
 normalização L2 e recuperação por cosseno. Limite original: 128 tokens.
 34 dos 5.608 textos de treino ultrapassam esse limite na tokenização; a auditoria
 registra a truncagem dos embeddings, mas os comentários originais permanecem
-inteiros no prompt. Avaliar esse efeito na validação antes da configuração final.
+inteiros no prompt. O modelo final, E5, não truncou nenhum texto do treino.
 Fonte: [modelo oficial](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2).
 
 Consulta local com texto inventado, sem LLM:
@@ -168,17 +165,6 @@ Abrir `http://127.0.0.1:8000/docs`. Por padrão usa índice dry-run/fixture.
 Para inferência real, iniciar depois com `RAG_LIVE=1`, chave e modelo configurados.
 A demonstração ainda não tem autenticação/limite por usuário: mantenha-a local.
 Os pedidos dessa interface não substituem experimentos registrados pela CLI.
-
-## Próximas entregas
-
-1. Escolher um LLM fixo e testar cinco itens reais com e sem RAG.
-2. Ampliar na validação, comparar `top_k`/ablação e analisar erros/custos.
-3. Congelar a configuração e combinar com o orientador o alcance da análise
-   por sarcasmo, considerando poucos casos e a anotação do teste pendente.
-4. Avaliar uma vez no teste completo: `--split test --limit 0
-   --confirm-final-test-run`. Acesso real ao teste fica registrado no ledger.
-5. Produzir comparações pareadas com reamostragem por publicação, tabelas,
-   figuras, avaliação de justificativas e redação final do TCC.
 
 Temperatura zero e semente solicitada não garantem determinismo da API;
 modelos/provedores retornados são registrados para documentar essa limitação.

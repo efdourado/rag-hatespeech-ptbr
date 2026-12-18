@@ -29,10 +29,10 @@ Convenção de status:
 |---|---|---|---|---|---|---|---|---|---|
 | Classificadores isolados falham em ódio implícito/sarcástico por falta de contexto | Desenvolver e avaliar abordagem RAG+LLM para apoiar detecção de sarcasmo associado a ódio | "Revisar a literatura sobre detecção de sarcasmo, discurso de ódio e uso de contexto" | — | — | Revisão estruturada (não sistemática) | Revisão em IEEE Xplore + ACM DL + Google Acadêmico, com critérios de inclusão/exclusão | — | Cap. 3 do PCC (já escrito) | **Feito** (na versão do PCC; TCC deve apenas manter/atualizar se necessário) |
 | idem | idem | "Analisar as limitações de classificadores textuais diante de comentários curtos, sarcásticos e ambíguos" | Ligado à pergunta principal (baseline vs RAG) | HateBRXplain, conjunto de validação/teste | Baseline determinístico (TF-IDF + regressão logística) como piso de referência | `scripts/run_baseline.py` | F1 da classe ofensiva, precisão, revocação, matriz de confusão | Metodologia/Resultados do TCC (a escrever) | **Feito** o código e a execução na validação; **não iniciado** o texto |
-| idem | idem | "Projetar uma abordagem baseada em RAG para recuperar exemplos anotados e justificativas do dataset HateBRXplain" | idem | Índice restrito ao `split == "train"` | Recuperação por similaridade de cosseno sobre *embeddings* (Gemini) + *rationales* como contexto | Nenhum código ainda | — | Cap. 5 do TCC | **Planejado**: provedor e estratégia de indexação já decididos (12_decisoes.md), falta implementar |
-| idem | idem | "Avaliar o desempenho da abordagem proposta em comparação com configurações sem recuperação contextual" | Pergunta principal do protocolo | Teste (avaliação única) | Comparar Gemini sem RAG vs. Gemini com RAG, mesmo modelo, mesmo prompt base | Nenhum código ainda | F1 principal + precisão/revocação/macro-F1/matriz de confusão | Cap. 5 e 6 do TCC | **Planejado**: provedor decidido, falta implementar |
-| idem | idem | "Analisar a contribuição das justificativas recuperadas para a explicabilidade das classificações" | Direção de desenho aceita (formulário de avaliação por terceiros) | Saída qualitativa do Gemini (classe + justificativa) | Formulário/interface coletando opiniões de um grupo de pessoas sobre a qualidade das justificativas, comparadas ao *rationale* humano recuperado | Nenhum código ainda | Sem métrica quantitativa fechada — depende do desenho do formulário | Cap. 5/6 do TCC | **Planejado**: direção aceita (12_decisoes.md), detalhes pendentes (5_decisoes_pendentes.md, D8) |
-| Sarcasmo mascara ódio e não é rótulo do dataset | idem (o PCC já trata sarcasmo como estrato, não como classe) | Implícito no objetivo geral | "melhora a classificação... especialmente em comentários sarcásticos" | Amostra do teste anotada por humano | `human_sarcasm_label` como variável de estrato, nunca como alvo de treino | 11_diretrizes_anotacao.md (protocolo pronto, execução pendente; segundo anotador confirmado) | F1 por estrato sarcástico/não sarcástico | Cap. 5/6 do TCC | **Bloqueado**: tarefa humana não delegável |
+| idem | idem | "Projetar uma abordagem baseada em RAG para recuperar exemplos anotados e justificativas do dataset HateBRXplain" | idem | Índice restrito ao `split == "train"` | Recuperação por cosseno sobre *embeddings* `multilingual-e5-base` + *rationales* como contexto | `scripts/run_llm_experiment.py` | F1 na validação por recuperador e por k | Cap. 5 do TCC | **Feito** |
+| idem | idem | "Avaliar o desempenho da abordagem proposta em comparação com configurações sem recuperação contextual" | Pergunta principal do protocolo | Validação e teste (avaliação única) | Llama 3.1 8B sem RAG vs. com RAG, mesmo modelo e mesmo prompt | `scripts/analyze_comparison.py` | F1 principal + precisão/revocação/macro-F1/matriz de confusão | Cap. 5 e 6 do TCC | **Feito** na validação |
+| idem | idem | "Analisar a contribuição das justificativas recuperadas para a explicabilidade das classificações" | Os *rationales* melhoram a classificação? | Validação e teste | Ablação: mesmos exemplos com e sem *rationales* | Modo `rag_no_rationales` | Diferença de F1 e leitura qualitativa das justificativas | Cap. 5/6 do TCC | Ablação **feita** na validação |
+| Sarcasmo mascara ódio e não é rótulo do dataset | idem (o PCC já trata sarcasmo como estrato, não como classe) | Implícito no objetivo geral | "melhora a classificação... especialmente em comentários sarcásticos" | Validação do HateBRXplain e MultiPICo em português | Análise qualitativa dos casos sarcásticos e experimento de ironia com e sem RAG | `scripts/run_irony_experiment.py` | F1 da classe irônica | Cap. 5/6 do TCC | **Feito** na validação |
 
 ### Pontos de atenção específicos
 
@@ -45,15 +45,12 @@ rótulo próprio. Confirmado corrigido. Nenhuma tabela gerada até agora
 **2. Tecnologias nomeadas no PCC vs. decisões posteriores.** O PCC (Cap.
 4) nomeia especificamente: Python + FastAPI, LangChain, Pinecone,
 `text-embedding-3-small` ou `multilingual-e5`, GPT-4o-mini ou Llama 3.
-Decisão atual (12_decisoes.md, 2026-08-15): Gemini como provedor de
-LLM/embeddings (diferente do PCC, que não cita Gemini); Pinecone e
-LangChain serão tentados primeiro, na mesma linha do PCC, com
-*fallback* local documentado se necessário; FastAPI incluído no escopo.
-**Ação para o texto do TCC:** o capítulo de metodologia deve declarar
-explicitamente que o provedor de LLM final foi o Gemini (não os
-candidatos citados no PCC), e explicar o motivo (acesso via assinatura do
-autor) — isso é uma mudança real em relação ao PCC e precisa aparecer
-como tal, não ser silenciada.
+No projeto usei Llama 3.1 8B Instruct local e `multilingual-e5-base`, ambos das
+famílias citadas no PCC, e FastAPI para a demonstração. Pinecone e LangChain foram
+substituídos por um índice local e por chamadas diretas.
+**Para o texto do TCC:** o capítulo de metodologia deve explicar essa troca: com 5.608
+itens a busca exata local é imediata, dispensa serviço externo e permite inspecionar
+cada prompt.
 
 **3. Agrupamento por `link_post` no split (metodologia além do PCC).** O
 PCC não menciona agrupar o split por publicação de origem. Decisão tomada
@@ -72,24 +69,6 @@ intervalos de confiança — motivada pela concentração de comentários por
 publicação encontrada na auditoria (até 45,9% do teste em um único
 `link_post`). Extensão, não contradição — apresentar como refinamento
 motivado pelos dados reais.
-
-**5. Cronograma (PCC 5.5) vs. andamento real.** O cronograma do PCC situa
-"Implementação: Ingestão de Dados" em TCC-M1 e "Implementação: API e
-LangChain" em TCC-M2/M3. O projeto está adiantado na parte de dados
-(auditoria, split e baseline já prontos) e a anotação de sarcasmo — que
-deveria estar próxima do início do semestre de TCC — ainda não começou.
-Estado de fato a monitorar, não uma inconsistência documental.
-
-### Itens sem contrapartida experimental ainda
-
-- **Explicabilidade das justificativas** (objetivo específico 5): a
-  direção do desenho já foi aceita (formulário de avaliação), mas os
-  detalhes (perguntas, amostra, participantes) só podem ser fechados
-  quando o RAG estiver produzindo saídas reais.
-- **Ablação sem *rationales*** (9_protocolo_pesquisa.md, item 9, "se
-  prazo e custo permitirem"): condicional, não uma promessa firme — se
-  entrar no texto final como resultado, precisa ter sido de fato
-  executada.
 
 ### Itens do experimento sem justificativa textual
 
@@ -116,10 +95,8 @@ arquivo, número — não por impressão subjetiva.
   final sem uma entrada correspondente em 12_decisoes.md explicando
   quando e por que mudou.
 - [ ] Existe uma hipótese quantitativa explícita registrada antes da
-  avaliação final no teste. Uma proposta de referência já existe
-  (12_decisoes.md, ~6–7 pontos percentuais de diferença mínima
-  detectável) — falta confirmar com o orientador e recalcular com dados
-  reais (5_decisoes_pendentes.md, D7).
+  avaliação final no teste. Critério fixado:
+  ao menos 6 pontos de F1 (12_decisoes.md, 2026-12-18).
 - [ ] Nenhuma alegação no texto atribui capacidade de "detectar sarcasmo"
   ao sistema como um todo — o sistema classifica ofensividade; sarcasmo é
   estrato de análise.
@@ -249,8 +226,8 @@ arquivo, número — não por impressão subjetiva.
   de licença já feita (12_decisoes.md: permitido, com atribuição, uso não
   comercial) — manter o número de exemplos pequeno e sempre citar a
   fonte.
-- [ ] O processo de anotação de sarcasmo descreve quem anotou (autor +
-  segundo anotador já confirmado) e como desacordos foram resolvidos.
+- [ ] O processo de anotação de sarcasmo descreve quem anotou, o uso de IA
+  para sugerir candidatos à revisão e como desacordos foram resolvidos.
 - [ ] Riscos de uso indevido do classificador são discutidos, não apenas
   citados como problema de terceiros.
 
@@ -262,8 +239,6 @@ arquivo, número — não por impressão subjetiva.
   `outputs/tables/*.json` ou `outputs/experiments/*.json`.
 - [ ] Existe um exemplo concreto e reproduzível de classificação (com e
   sem RAG) para mostrar ao vivo ou em vídeo durante a defesa.
-- [ ] O orientador (Raimundo Cláudio da Silva Vasconcelos) revisou e
-  concordou com a versão final antes do envio à banca.
 
 ## Como usar este documento
 

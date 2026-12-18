@@ -2,7 +2,7 @@
 
 Objetivo deste documento: permitir reconstruir mentalmente o projeto sem
 precisar abrir todos os arquivos primeiro. Leia na ordem — cada seção
-assume que você leu as anteriores. Fluxo completo:
+assume a leitura das anteriores. Fluxo completo:
 
 ```
 data/raw/HateBRXplain.csv
@@ -10,7 +10,9 @@ data/raw/HateBRXplain.csv
   → data/processed/split_manifest.csv          (create_splits.py)
   → outputs/tables/split_audit.json
   → outputs/tables/baseline_validation.json     (run_baseline.py)
-  → [ainda não existe: recuperação → RAG → avaliação final]
+  → data/interim/train_index_e5_base.npz        (build_retrieval_index.py)
+  → outputs/experiments/                        (run_llm_experiment.py)
+  → outputs/tables/llm_validation_*.json        (analyze_comparison.py)
 ```
 
 ## 0. Como instalar e preparar o ambiente
@@ -23,7 +25,7 @@ python -m pip install -e '.[dev]'
 
 Isso instala o pacote `rag_hatespeech_ptbr` (de `src/`) em modo editável,
 mais `pandas`, `scikit-learn`, `pytest`, `ruff` e as demais dependências de
-`pyproject.toml`. Nenhuma dependência nova foi adicionada nesta sessão.
+`pyproject.toml`.
 
 Baixe o dataset (ver README para o comando `curl` com o hash oficial) em
 `data/raw/HateBRXplain.csv`. Sem esse arquivo, nenhum script de dados
@@ -159,7 +161,7 @@ cat outputs/tables/split_audit.json | python -m json.tool | less
 
 O script `scripts/create_splits.py` primeiro recalcula o hash do CSV de
 entrada e recusa continuar (`SystemExit`) se não bater com
-`EXPECTED_SOURCE_SHA256` — ou seja, ele não deixa você gerar um split a
+`EXPECTED_SOURCE_SHA256` — ou seja, ele não permite gerar um split a
 partir do arquivo errado por engano.
 
 **Testes automatizados:** `tests/test_create_splits.py` — determinismo
@@ -167,7 +169,7 @@ partir do arquivo errado por engano.
 divididos entre splits, rejeição de IDs duplicados, canonicalização de URL
 correta.
 
-## 3. `src/rag_hatespeech_ptbr/data.py` — carregamento unificado (implementado nesta sessão)
+## 3. `src/rag_hatespeech_ptbr/data.py` — carregamento unificado
 
 **Objetivo:** ponto único para juntar o dataset bruto ao manifesto de split
 e filtrar por split, para que baseline, LLM e RAG (futuros) não
@@ -219,7 +221,7 @@ print(len(train))  # 5608
 
 **Testes automatizados:** `tests/test_data.py`.
 
-## 4. `src/rag_hatespeech_ptbr/metrics.py` — métricas compartilhadas (implementado nesta sessão)
+## 4. `src/rag_hatespeech_ptbr/metrics.py` — métricas compartilhadas
 
 **Objetivo:** um único lugar que calcula F1/precisão/revocação da classe
 ofensiva, macro-F1 e matriz de confusão — reaproveitável por qualquer
@@ -265,7 +267,7 @@ print(m.positive_f1, m.confusion_matrix)
 **Testes automatizados:** `tests/test_metrics.py` — casos de acerto
 perfeito, erro total, aplicação de `mask`, e as três validações de erro.
 
-## 5. `src/rag_hatespeech_ptbr/baseline.py` — baseline determinístico (implementado nesta sessão)
+## 5. `src/rag_hatespeech_ptbr/baseline.py` — baseline determinístico
 
 **Objetivo:** primeiro modelo real do projeto — responde ao objetivo
 específico do PCC "analisar as limitações de classificadores textuais
@@ -308,12 +310,11 @@ ordem certa toda vez.
 
 **Alternativas consideradas:**
 - Um classificador "burro" (maioria da classe) como piso ainda mais básico
-  — não implementado nesta sessão porque as classes são balanceadas por
+  — não implementado porque as classes são balanceadas por
   construção (50/50 em todos os splits), então esse baseline teria F1 = 0
   na classe positiva de forma trivial e pouco informativa. Pode valer a
   pena adicionar como uma linha extra na tabela final do TCC, mas é
-  opcional (ver 5_decisoes_pendentes.md para não decidir isso
-  silenciosamente).
+  opcional.
 - Um modelo baseado em contagem simples de palavras ofensivas
   (*blocklist*) — descartado porque o próprio PCC (1.2) já argumenta que
   esse tipo de abordagem falha exatamente nos casos que o projeto quer
@@ -345,7 +346,7 @@ que duas classes trivialmente separáveis são de fato separadas (F1 = 1.0
 em um cenário sintético fácil), e que duas execuções com a mesma semente
 produzem previsões idênticas.
 
-## 6. `scripts/run_baseline.py` — CLI de execução e registro (implementado nesta sessão)
+## 6. `scripts/run_baseline.py` — CLI de execução e registro
 
 **Objetivo:** ponto de entrada reprodutível por linha de comando, que
 treina, avalia, e grava um registro de experimento — sem exigir que quem
@@ -400,23 +401,14 @@ usado por `scripts/create_splits.py`, que também não tem teste de CLI
 próprio — a lógica testável está toda nas funções de `data.py`,
 `baseline.py` e `metrics.py`, que o script apenas orquestra).
 
-## 7. O que ainda não existe (e por quê)
+## 7. LLM, recuperação e análise
 
-As etapas abaixo não têm código no repositório. Cada uma está descrita em
-detalhe de design (não de implementação) em 7_arquitetura_pipeline.md:
-
-- **Recuperação/indexação (RAG)** — provedor de embeddings e banco vetorial
-  já decididos (Gemini, tentando Pinecone primeiro — 12_decisoes.md), falta
-  implementar.
-- **Prompts** — depende da implementação do cliente Gemini.
-- **Execução de modelo (com e sem RAG)** — nenhuma chamada de API foi feita
-  ainda; falta implementar o cliente (com modo *dry-run* antes do real).
-- **Avaliação final no teste** — depende de tudo acima estar pronto, para
-  respeitar a execução única prevista no protocolo.
-- **Anotação e análise por estrato de sarcasmo** — depende de anotação
-  humana (piloto + teste), que ainda não começou.
-
-Quando esses componentes forem implementados, este documento deve ganhar
-seções novas seguindo exatamente o mesmo formato usado acima (objetivo,
-arquivo, função principal, entrada, transformação, saída, por que assim,
-alternativas, erros possíveis, como testar, comando exato).
+| Arquivo | Função |
+|---|---|
+| `retrieval.py`, `ranking.py` | embeddings, índice do treino, BM25 e fusão híbrida |
+| `llm.py`, `local_llm.py`, `openrouter.py` | prompt, saída estruturada e execução do LLM |
+| `experiments.py`, `scripts/run_llm_experiment.py` | Experimento 1, retomável |
+| `multipico.py`, `irony.py`, `scripts/run_irony_experiment.py` | Experimento 2, retomável |
+| `analysis.py`, `scripts/analyze_comparison.py`, `scripts/analyze_irony.py` | diferenças pareadas e intervalos de confiança |
+| `scripts/prepare_sarcasm_review.py`, `scripts/consolidate_sarcasm_labels.py` | revisão cega e rótulos finais de sarcasmo |
+| `api.py` | demonstração local com FastAPI |
