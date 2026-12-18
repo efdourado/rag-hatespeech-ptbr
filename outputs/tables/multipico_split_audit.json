@@ -1,0 +1,68 @@
+{
+  "source_sha256": "d92595e88688a452cb396557a3b41cffec8dbbda0eff24ef20461049995134c8",
+  "source_revision": "14d7fa07f36862b21d5c2536436bed4d0ade633b",
+  "manifest_sha256": "89882cc8c7068b1403d5ce82022caa0bf7f7520b7b0a0c8681db04e51bfb3340",
+  "seed": 42,
+  "splits": {
+    "excluded": {
+      "items": 117,
+      "posts": 113,
+      "ironic": 4,
+      "non_ironic": 10,
+      "tied": 103,
+      "by_variety": {
+        "br": 54,
+        "pt": 63
+      }
+    },
+    "test": {
+      "items": 500,
+      "posts": 447,
+      "ironic": 176,
+      "non_ironic": 324,
+      "tied": 0,
+      "by_variety": {
+        "br": 500
+      }
+    },
+    "train": {
+      "items": 1177,
+      "posts": 1048,
+      "ironic": 378,
+      "non_ironic": 799,
+      "tied": 0,
+      "by_variety": {
+        "br": 243,
+        "pt": 934
+      }
+    },
+    "validation": {
+      "items": 200,
+      "posts": 174,
+      "ironic": 66,
+      "non_ironic": 134,
+      "tied": 0,
+      "by_variety": {
+        "br": 200
+      }
+    }
+  },
+  "split_by_source": {
+    "excluded": {
+      "reddit": 46,
+      "twitter": 71
+    },
+    "test": {
+      "reddit": 258,
+      "twitter": 242
+    },
+    "train": {
+      "reddit": 590,
+      "twitter": 587
+    },
+    "validation": {
+      "reddit": 103,
+      "twitter": 97
+    }
+  }
+}
