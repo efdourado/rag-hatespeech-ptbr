@@ -92,21 +92,23 @@ class OpenRouterClient:
         return APIResult(payload, elapsed)
 
     def usage_summary(self) -> dict[str, Any]:
-        known_costs = [
-            call.get("usage", {}).get("cost")
-            for call in self.calls
-            if isinstance(call.get("usage", {}).get("cost"), (int, float))
-        ]
-        return {
-            "attempted_requests": self.attempts,
-            "recorded_requests": len(self.calls),
-            "prompt_tokens": sum(c.get("usage", {}).get("prompt_tokens", 0) for c in self.calls),
-            "completion_tokens": sum(
-                c.get("usage", {}).get("completion_tokens", 0) for c in self.calls
-            ),
-            "reported_cost_usd": sum(known_costs) if known_costs else None,
-            "cost_complete": len(known_costs) == len(self.calls) and bool(self.calls),
-        }
+        return summarize_calls(self.calls, self.attempts)
+
+
+def summarize_calls(calls: list[dict[str, Any]], attempts: int) -> dict[str, Any]:
+    known_costs = [
+        call.get("usage", {}).get("cost")
+        for call in calls
+        if isinstance(call.get("usage", {}).get("cost"), (int, float))
+    ]
+    return {
+        "attempted_requests": attempts,
+        "recorded_requests": len(calls),
+        "prompt_tokens": sum(c.get("usage", {}).get("prompt_tokens", 0) for c in calls),
+        "completion_tokens": sum(c.get("usage", {}).get("completion_tokens", 0) for c in calls),
+        "reported_cost_usd": sum(known_costs) if known_costs else None,
+        "cost_complete": len(known_costs) == len(calls) and bool(calls),
+    }
 
 
 def provider_preferences(provider: str | None = None) -> dict[str, Any]:

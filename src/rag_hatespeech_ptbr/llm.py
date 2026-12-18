@@ -4,10 +4,12 @@ from __future__ import annotations
 
 import hashlib
 import json
-from dataclasses import asdict, dataclass
+import re
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
+from rag_hatespeech_ptbr.local_llm import LocalTransformersClient
 from rag_hatespeech_ptbr.openrouter import OpenRouterClient, provider_preferences
 from rag_hatespeech_ptbr.retrieval import RetrievedExample
 
@@ -31,6 +33,7 @@ class Prediction:
     justification: str
     evidence: list[str]
     retrieved_example_ids: list[int]
+    format_issues: list[str] = field(default_factory=list)
 
 
 def parse_prediction(content: str, comment: str, allowed_ids: set[int]) -> Prediction:
@@ -59,16 +62,60 @@ def parse_prediction(content: str, comment: str, allowed_ids: set[int]) -> Predi
     return Prediction(**obj)
 
 
+def parse_prediction_tolerant(content: str, comment: str, allowed_ids: set[int]) -> Prediction:
+    """Preserva o rótulo emitido e descarta campos auxiliares inválidos, registrando-os.
+
+    O rótulo é o primeiro campo do esquema, portanto já está decidido quando uma
+    evidência não literal, um ID inventado ou um truncamento ocorre. Sem rótulo
+    legível continua sendo erro: nenhum rótulo é inferido ou corrigido.
+    """
+    try:
+        obj = json.loads(content)
+    except (TypeError, ValueError):
+        match = re.match(r'\s*\{\s*"offensive_label"\s*:\s*([01])\s*,', content or "")
+        if match is None:
+            raise ValueError("Resposta sem rótulo legível.") from None
+        return Prediction(int(match[1]), "", [], [], ["truncated_or_invalid_json"])
+    issues = []
+    if isinstance(obj, dict):
+        evidence = obj.get("evidence")
+        if isinstance(evidence, list):
+            kept = [e for e in evidence if isinstance(e, str) and e and e in comment]
+            if len(kept) != len(evidence):
+                issues.append("non_literal_evidence")
+            obj["evidence"] = kept
+        ids = obj.get("retrieved_example_ids")
+        if isinstance(ids, list):
+            kept_ids = list(dict.fromkeys(i for i in ids if type(i) is int and i in allowed_ids))
+            if len(kept_ids) != len(ids):
+                issues.append("invalid_example_ids")
+            obj["retrieved_example_ids"] = kept_ids
+        justification = obj.get("justification")
+        if isinstance(justification, str) and not justification.strip():
+            issues.append("empty_justification")
+            obj["justification"] = "(ausente)"
+    strict = parse_prediction(json.dumps(obj), comment, allowed_ids)
+    justification = "" if "empty_justification" in issues else strict.justification
+    return Prediction(
+        strict.offensive_label,
+        justification,
+        strict.evidence,
+        strict.retrieved_example_ids,
+        issues,
+    )
+
+
 class LLMClassifier:
     def __init__(
         self,
         model: str,
         *,
-        client: OpenRouterClient | None = None,
+        client: OpenRouterClient | LocalTransformersClient | None = None,
         provider: str | None = None,
         dry_run: bool = False,
         prompt_path: Path = PROMPT_PATH,
         max_tokens: int = 512,
+        tolerate_format_issues: bool = False,
     ) -> None:
         if not dry_run and (not model or client is None):
             raise ValueError("Modelo e cliente OpenRouter obrigatórios para execução real.")
@@ -82,6 +129,7 @@ class LLMClassifier:
         self.system_prompt = prompt_path.read_text(encoding="utf-8")
         self.prompt_sha256 = hashlib.sha256(self.system_prompt.encode()).hexdigest()
         self.max_tokens = max_tokens
+        self.tolerate_format_issues = tolerate_format_issues
 
     def messages(
         self, comment: str, examples: list[RetrievedExample], *, include_rationales: bool = True
@@ -135,12 +183,14 @@ class LLMClassifier:
         ).payload
         try:
             choice = payload["choices"][0]
-            if choice.get("finish_reason") != "stop":
+            finish = choice.get("finish_reason")
+            if finish != "stop" and not (self.tolerate_format_issues and finish == "length"):
                 raise ValueError("Resposta recusada, incompleta ou truncada pelo modelo.")
             content = choice["message"]["content"]
         except (KeyError, IndexError, TypeError):
             raise ValueError("Resposta sem classificação utilizável.") from None
-        return parse_prediction(content, comment, {e.id for e in examples})
+        parse = parse_prediction_tolerant if self.tolerate_format_issues else parse_prediction
+        return parse(content, comment, {e.id for e in examples})
 
     def configuration(self) -> dict[str, Any]:
         return {
@@ -150,7 +200,10 @@ class LLMClassifier:
             "max_tokens": self.max_tokens,
             "prompt_sha256": self.prompt_sha256,
             "output_schema": OUTPUT_SCHEMA,
-            "provider": provider_preferences(self.provider),
+            "provider": self.client.identity
+            if isinstance(self.client, LocalTransformersClient)
+            else provider_preferences(self.provider),
+            "tolerate_format_issues": self.tolerate_format_issues,
             "dry_run": self.dry_run,
         }
 

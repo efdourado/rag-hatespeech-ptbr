@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import subprocess
+from collections import Counter
 from datetime import UTC, datetime
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
@@ -14,6 +15,7 @@ import pandas as pd
 from rag_hatespeech_ptbr.llm import LLMClassifier, prediction_record
 from rag_hatespeech_ptbr.metrics import evaluate_predictions
 from rag_hatespeech_ptbr.openrouter import OpenRouterError
+from rag_hatespeech_ptbr.ranking import Retriever
 from rag_hatespeech_ptbr.retrieval import Embedder, LocalIndex
 from rag_hatespeech_ptbr.splits import calculate_sha256
 
@@ -84,6 +86,7 @@ def run_comparison(
     index_sha256: str | None = None,
     sarcasm_labels: dict[int, int] | None = None,
     annotation_hashes: dict[str, str] | None = None,
+    retriever_kind: str = "dense",
 ) -> dict[str, Any]:
     if not modes or len(set(modes)) != len(modes) or any(m not in MODES for m in modes):
         raise ValueError("Modos inválidos ou repetidos.")
@@ -98,11 +101,14 @@ def run_comparison(
         index.validate(frame, embedder, provenance)
         if not 1 <= top_k <= len(index.ids):
             raise ValueError("top_k fora do tamanho do treino.")
+        retriever = Retriever(retriever_kind, index, frame, embedder)
     source_files = [
         Path(__file__),
         Path(__file__).with_name("llm.py"),
         Path(__file__).with_name("retrieval.py"),
+        Path(__file__).with_name("ranking.py"),
         Path(__file__).with_name("openrouter.py"),
+        Path(__file__).with_name("local_llm.py"),
         Path(__file__).with_name("runtime.py"),
         Path(__file__).with_name("metrics.py"),
     ]
@@ -111,6 +117,7 @@ def run_comparison(
         "classifier": classifier.configuration(),
         "modes": modes,
         "top_k": top_k if use_rag else None,
+        "retriever": retriever.configuration if use_rag else None,
         "index_sha256": index_sha256 if use_rag else None,
         "embedding": index.metadata if use_rag and index is not None else None,
         "split_evaluated": str(eval_frame.split.iloc[0]),
@@ -171,8 +178,7 @@ def run_comparison(
                 continue
             examples = []
             if any(mode != "baseline" for mode in pending):
-                assert index is not None and embedder is not None
-                examples = index.search(embedder.embed([row.comment]), frame, top_k)
+                examples = retriever.search(row.comment, top_k)
             for mode in pending:
                 context = examples if mode != "baseline" else []
                 prediction = classifier.predict(
@@ -223,6 +229,10 @@ def run_comparison(
         for mode in modes:
             predicted = [records[(identifier, mode)]["offensive_label"] for identifier in ids]
             result = {"overall": evaluate_predictions(truth, predicted).to_dict()}
+            issues = Counter(
+                issue for i in ids for issue in records[(i, mode)].get("format_issues", [])
+            )
+            result["format_issues"] = dict(sorted(issues.items()))
             if sarcasm_labels:
                 result["sarcasm_strata"] = {}
                 for label in (0, 1, 2):

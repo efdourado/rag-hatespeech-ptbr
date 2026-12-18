@@ -1,0 +1,15 @@
+{
+  "split": "validation",
+  "rows": 116,
+  "groups": {
+    "controle": 30,
+    "forte": 34,
+    "possivel": 48,
+    "sarcastico_anterior": 4
+  },
+  "seed": 45,
+  "source_annotation_hashes": {
+    "sarcasm_pilot.xlsx": "41b1d09bfaf1471e093774229dbe8ec031469b672c6bb38c8e5df88d99d91e6e",
+    "sarcasm_pilot_batch2.xlsx": "d5998ad0461295e290d97ee4b1eb25a249a7c704f420ef013b062aad0374db62"
+  }
+}

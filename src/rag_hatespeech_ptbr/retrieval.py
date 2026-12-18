@@ -18,6 +18,13 @@ from rag_hatespeech_ptbr.openrouter import OpenRouterClient, provider_preference
 
 LOCAL_MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 LOCAL_MODEL_REVISION = "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+E5_MODEL = "intfloat/multilingual-e5-base"
+# Revisões fixas e prefixo exigido pelo modelo; E5 usa "query: " em tarefas simétricas.
+LOCAL_REVISIONS = {
+    LOCAL_MODEL: LOCAL_MODEL_REVISION,
+    E5_MODEL: "d128750597153bb5987e10b1c3493a34e5a4502a",
+}
+LOCAL_PREFIXES = {E5_MODEL: "query: "}
 
 
 class Embedder(Protocol):
@@ -53,18 +60,20 @@ class LocalSemanticEmbedder:
         if not model:
             raise ValueError("Defina LOCAL_EMBEDDING_MODEL.")
         self.model = model
-        self.revision = revision or (LOCAL_MODEL_REVISION if model == LOCAL_MODEL else None)
+        self.revision = revision or LOCAL_REVISIONS.get(model)
+        self.prefix = LOCAL_PREFIXES.get(model, "")
         self._encoder: Any = None
         self.encoding_audit: dict[str, Any] = {}
 
     @property
     def identity(self) -> dict[str, Any]:
-        return {
+        identity = {
             "model": self.model,
             "backend": "sentence-transformers",
             "revision": self.revision,
             "normalize_embeddings": True,
         }
+        return {**identity, "prefix": self.prefix} if self.prefix else identity
 
     def embed(self, texts: list[str]) -> np.ndarray:
         if self._encoder is None:
@@ -101,6 +110,7 @@ class LocalSemanticEmbedder:
                 device="cpu",
                 local_files_only=cached,
             )
+        texts = [self.prefix + text for text in texts]
         lengths = [
             len(ids)
             for ids in self._encoder.tokenizer(texts, truncation=False, padding=False)["input_ids"]
@@ -228,13 +238,18 @@ class LocalIndex:
         if any(self.metadata.get(key) != value for key, value in provenance.items()):
             raise ValueError("Proveniência do índice diverge do dataset/manifesto.")
 
-    def search(self, query: np.ndarray, frame: pd.DataFrame, top_k: int) -> list[RetrievedExample]:
-        if top_k < 1 or top_k > len(self.ids):
-            raise ValueError("top_k fora do tamanho do índice.")
+    def scores(self, query: np.ndarray) -> np.ndarray:
         query = _normalize(query)
         if query.shape != (1, self.vectors.shape[1]):
             raise ValueError("Dimensão da consulta difere do índice.")
-        scores = self.vectors @ query[0]
+        return self.vectors @ query[0]
+
+    def search(self, query: np.ndarray, frame: pd.DataFrame, top_k: int) -> list[RetrievedExample]:
+        return self.top(self.scores(query), frame, top_k)
+
+    def top(self, scores: np.ndarray, frame: pd.DataFrame, top_k: int) -> list[RetrievedExample]:
+        if top_k < 1 or top_k > len(self.ids):
+            raise ValueError("top_k fora do tamanho do índice.")
         positions = np.lexsort((self.ids, -scores))[:top_k]
         rows = frame.set_index("id")
         examples = []
