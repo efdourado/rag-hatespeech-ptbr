@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Ofensa escondida e RAG</title>
+<title>Que contexto uma IA precisa para entender uma ofensa em português?</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400&family=Inter:wght@400;600&display=swap">
 <style>
 /* Uma seção por página, 1280 x 720. A margem lateral é sempre 104px. */
@@ -44,147 +44,187 @@ td{border-top:1px solid var(--line);padding:13px 24px 13px 0;font-size:19px;line
 tr.best td{font-weight:600}tr.best td:first-child,.hit{color:var(--rose)}
 td.hit{font-weight:600}
 .card{border:1px solid var(--dusk);border-radius:6px;padding:20px 24px}
-ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:34px 72px}
-li{color:var(--soft);font-size:19px}li b{display:block;font-size:21px;margin-bottom:4px}
-svg text{font:400 16px Inter,system-ui,sans-serif;fill:var(--soft)}
+ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+li{color:var(--soft);font-size:18px;line-height:1.4}
+/* Rodapé de cada achado: o que significa, limite, o que abre. */
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;border-top:1px solid var(--dusk);padding-top:16px}
+.strip b{display:block;font-size:17px;color:var(--rose);margin-bottom:3px}
+.strip p{font-size:18px;line-height:1.42}
+h2+p{max-width:none}
+.num.tight th,.num.tight td{padding-top:11px;padding-bottom:11px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:52px}
+.flow .card{position:relative;padding:18px 20px}
+.flow .card+.card::before{content:"→";position:absolute;left:-40px;top:50%;transform:translateY(-50%);font-size:28px;color:var(--rose)}
+.flow p{font-size:18px;line-height:1.4}
+.wide{grid-template-columns:repeat(20,1fr);gap:5px}
+.g4{display:grid;grid-template-columns:1fr 1fr;gap:28px 72px}
+.g4 h3,.c3 .top{color:var(--rose);min-height:0;margin-bottom:10px}
+.split{display:flex;gap:3px;height:44px}
+.split i{display:block;background:var(--line);border-radius:3px}
+.tight td{padding-top:10px;padding-bottom:10px;font-size:18px}
+.near .bar{margin-top:10px}
+.near .bar div{height:20px}
+.refs li{font-size:16px;line-height:1.4}
 </style>
 </head>
 <body>
 
 <section>
- <div class="body" style="grid-template-columns:1.35fr 1fr;gap:72px;align-items:center">
+ <div class="body" style="grid-template-columns:1.5fr 1fr;gap:72px;align-items:center">
   <div>
-   <h1>Ofensa escondida e RAG</h1>
-   <p style="font-size:25px;line-height:1.4;margin-top:26px">Dar contexto a uma IA ajuda a achar ofensas em comentários em português brasileiro, principalmente as que se escondem?</p>
-   <p style="margin-top:56px"><b>Eduardo Ferreira Dourado</b><br>Bacharelado em Ciência da Computação, IFB Campus Taguatinga<br>Orientador: Raimundo Cláudio da Silva Vasconcelos</p>
+   <h1 style="font-size:60px;line-height:1.06">Que contexto uma IA precisa para entender uma ofensa em português?</h1>
+   <p style="font-size:24px;line-height:1.4;margin-top:26px">Exemplos já julgados, a explicação de uma palavra nova e o que muda quando ela recebe cada um.</p>
+   <p style="margin-top:52px"><b>Eduardo Ferreira Dourado</b><br>Bacharelado em Ciência da Computação, IFB Campus Taguatinga<br>Orientador: Raimundo Cláudio da Silva Vasconcelos</p>
   </div>
-  <div class="dots b" id="capa"></div>
+  <div class="dots b"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
  </div>
 </section>
 
 <section>
- <h2>Nem toda ofensa parece ofensa</h2>
- <p>Xingamento qualquer pessoa percebe. O difícil é quando o ataque vem no tom ou em uma referência.</p>
- <div class="body">
-  <div class="c2" style="align-items:start">
-   <div><h3>Aberta</h3><p>Dá para perceber na hora: xingamento, ameaça ou acusação direta.</p><p class="q">“Esse deputado é um idiota.”</p></div>
-   <div><h3>Escondida</h3><p>Só percebe quem pega o tom ou a referência: sarcasmo, apelido, indireta, meme.</p><p class="q">“Quando ela fala, dá saudade do silêncio.”</p></div>
-  </div>
-  <p style="max-width:none">A mesma IA leu cada comentário duas vezes: <b>sozinha</b> e <b>com contexto</b>, ao lado dos 5 comentários mais parecidos que especialistas já julgaram. Buscar esse contexto antes de responder é o que se chama <b>RAG</b>.</p>
+ <h2>A língua muda mais rápido do que a IA aprende</h2>
+ <div class="body"><div class="c3">
+  <div><h3>A palavra muda</h3><p>“Gado” era só boi. Na política, virou insulto para eleitor.</p></div>
+  <div><h3>O sentido depende</h3><p>“Comunista” pode ser descrição ou ataque. Muda com quem fala e para quem.</p></div>
+  <div><h3>O volume não espera</h3><p>Ler 10 mil comentários, a 10 segundos cada, leva quase 28 horas.</p></div>
  </div>
- <footer><span>Exemplos inventados.</span><span>2</span></footer>
+ <p style="max-width:none;font-size:24px;line-height:1.4">A IA só conhece o que viu no treino. O que nasce depois passa despercebido, e treinar de novo pede dados que talvez ainda nem existam. <b>E se bastasse dar o contexto na hora?</b></p></div>
+ <footer><span></span><span>2</span></footer>
 </section>
 
 <section>
- <h2>Com contexto, a IA acha quase o dobro das ofensas escondidas</h2>
- <div class="body"><div class="c2" style="gap:150px">
-  <div><div class="head"><h3>IA sozinha</h3><span class="big">39%</span></div><div class="dots a" id="d0"></div></div>
-  <div><div class="head"><h3>IA com contexto</h3><span class="big">70%</span></div><div class="dots b" id="d1"></div></div>
+ <h2>Quem veio antes mostrou que contexto importa</h2>
+ <div class="body"><table class="tight"><thead><tr><th style=width:25%>Trabalho</th><th style=width:42%>O que mostrou</th><th>O que deixa em aberto</th></tr></thead><tbody><tr><td>Helal et al. (2024)<br>inglês</td><td>Incluir o contexto melhora a detecção de sarcasmo</td><td>Precisa treinar o modelo</td></tr><tr><td>Mathew et al. (2021)<br>inglês</td><td>Marcar o trecho que ofende ajuda a entender a decisão</td><td>Outras línguas</td></tr><tr><td>Salles et al. (2025)<br>português</td><td>Criou a base que uso aqui e chegou a 82% de F1</td><td>Também depende de treino</td></tr><tr><td>Assaoka e Berton (2025)<br>português</td><td>Duas IAs debatem até concordar, sem treino</td><td>Várias chamadas por comentário, o que sai caro</td></tr><tr><td>Barakat e Jaf (2025)<br>vários testes</td><td>IAs de linguagem superam os classificadores tradicionais</td><td>Ainda tropeçam em sarcasmo e casos sutis</td></tr></tbody></table></div>
+ <footer><span>F1 é uma nota que junta o quanto o modelo acha e o quanto ele erra. 100% é perfeito.</span><span>3</span></footer>
+</section>
+
+<section>
+ <h2>Em outras línguas, a pergunta já começou</h2>
+ <div class="body"><table class="tight"><thead><tr><th style=width:21%>Língua</th><th style=width:30%>O que fizeram</th><th style=width:24%>Parecido com o meu</th><th>Diferente do meu</th></tr></thead><tbody><tr><td>Chinês<br>Cui et al. (2026)</td><td>Buscaram palavras novas na web: 93% das ofensas achadas, contra 88% sem busca</td><td>Trata a palavra que a IA não conhece</td><td>Treinaram o modelo. Eu só entrego a explicação</td></tr><tr><td>Alemão<br>Gnadt et al. (2026)</td><td>Compararam exemplos parecidos e sorteados</td><td>Os parecidos quase não ganharam</td><td>Lá, a ofensa é a que a lei define</td></tr><tr><td>Inglês, francês e árabe<br>Mnassri et al. (2025)</td><td>Deram contexto à IA nas três línguas</td><td>Melhorou sem treino, mais em francês e árabe</td><td>Compara línguas, não tipos de contexto</td></tr></tbody></table><div class="card"><p style="max-width:none"><b>A lacuna.</b> Nas buscas que fiz, não encontrei estudo em português brasileiro que compare exemplos já julgados com a explicação da palavra. E a língua pesa: uma ferramenta do Google marcou 0,94 em inglês e 0,74 em português.</p></div></div>
+ <footer><span>Ferramenta: Perspective API, medida AUC, em que 1 é perfeito (Buzelin et al., 2024). Em árabe, a amostra tinha pouco ódio.</span><span>4</span></footer>
+</section>
+
+<section>
+ <h2>RAG é uma prova com consulta</h2>
+ <p>Sem consulta, a IA responde de memória. Com RAG, ela olha um material antes de responder.</p>
+ <div class="body"><div class="flow">
+  <div class="card"><h3>Comentário</h3><p>“Lá vem o quelbo de novo.”</p></div>
+  <div class="card"><h3>Consulta</h3><p>Procura no material o que ajuda a entender.</p></div>
+  <div class="card"><h3>Leitura</h3><p>A IA lê o comentário e o que foi encontrado.</p></div>
+  <div class="card"><h3>Resposta</h3><p>Diz se é ofensa e mostra o motivo.</p></div>
+ </div>
+ <div class="c3">
+  <div><h3 class="top">Atualiza rápido</h3><p>Troca o material, não a IA. Por isso aparece tanto em atendimento e em busca de documentos.</p></div>
+  <div><h3 class="top">Mostra de onde veio</h3><p>Dá para conferir o que a IA consultou antes de responder.</p></div>
+  <div><h3 class="top">Aceita outro material</h3><p>Aqui testei dois: exemplos já julgados e a explicação de uma palavra nova.</p></div>
  </div></div>
- <footer><span>Cada balão é uma ofensa escondida da validação: a IA achou 27 de 70 sozinha e 49 de 70 com contexto.</span><span>3</span></footer>
+ <footer><span>RAG: geração aumentada por recuperação (Lewis et al., 2020).</span><span>5</span></footer>
 </section>
 
 <section>
- <h2>O ganho é maior justo onde a ofensa se esconde</h2>
- <p>O contexto ajuda nas duas, mas tem um custo: a IA também marca mais comentários normais por engano.</p>
- <div class="body"><div class="c3" id="rows"></div></div>
- <footer><span>Validação: 70 ofensas escondidas, 276 abertas e 353 comentários normais.</span><span>4</span></footer>
+ <h2>A mesma IA, os mesmos comentários, só muda o contexto</h2>
+ <p>São 7 mil comentários do Instagram de 6 políticos, metade ofensiva. Três pessoas julgaram cada um.</p>
+ <div class="body"><div>
+  <div class="split"><i style="flex:5608"></i><i style="flex:706;background:var(--rose)"></i><i style="flex:686;background:var(--dusk)"></i></div>
+  <div class="c3" style="margin-top:18px">
+   <div><h3 style="min-height:0">5.608 de consulta</h3><p>De onde saem os exemplos.</p></div>
+   <div><h3 style="min-height:0;color:var(--rose)">706 de validação</h3><p>Onde ajustei o método. São os números desta apresentação.</p></div>
+   <div><h3 style="min-height:0">686 de teste</h3><p>Guardados para a medida final.</p></div>
+  </div></div>
+ <div class="c2" style="align-items:start">
+  <div class="card"><h3>Ofensas achadas</h3><p>De cada 100 ofensas, quantas a IA marcou. <b>Quanto maior, melhor.</b></p></div>
+  <div class="card"><h3>Enganos</h3><p>De cada 100 comentários normais, quantos a IA marcou sem dever. <b>Quanto menor, melhor.</b></p></div>
+ </div></div>
+ <footer><span>Base HateBRXplain (Salles et al., 2025). IA: Llama 3.1 8B, rodando em um notebook.</span><span>6</span></footer>
 </section>
 
 <section>
- <h2>O ganho veio de ver exemplos, não da busca</h2>
- <p>Para conferir de onde vem o ganho, troquei os 5 comentários parecidos por 5 sorteados. A IA achou 292 das 353 ofensas dos dois jeitos.</p>
- <div class="body"><div class="c3" id="ctrl"></div></div>
- <footer><span>Mesmos comentários, mesma IA. A diferença entre sorteados e parecidos está dentro da margem de erro nos três grupos.</span><span>5</span></footer>
+ <h2>Com contexto, a IA acha mais ofensas</h2>
+ <div class="body"><div class="c2" style="gap:96px">
+  <div><div class="head"><h3>IA sozinha</h3><span class="big">65%</span></div><div class="dots a wide"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><p style="margin-top:14px">Enganos: <b>6%</b> dos comentários normais</p></div>
+  <div><div class="head"><h3>IA com 5 exemplos</h3><span class="big">83%</span></div><div class="dots b wide"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><p style="margin-top:14px">Enganos: <b>20%</b> dos comentários normais</p></div>
+ </div><div class="strip"><p><b>O que significa</b>Ver como pessoas julgaram outros comentários já muda a resposta, sem treinar nada.</p><p><b>Limite</b>A IA também fica mais desconfiada e marca mais comentário normal como ofensa.</p><p><b>Abre caminho para</b>Um contexto que mostre também o que <b style="display:inline;color:#fff;font-size:inherit">não</b> é ofensa.</p></div></div>
+ <footer><span>Cada balão é 1 de cada 100 ofensas. Validação: 353 ofensas e 353 comentários normais.</span><span>7</span></footer>
 </section>
 
 <section>
- <h2>Com 100 comentários, o resultado já está firme</h2>
- <p>A faixa é a margem de erro, a mesma conta das pesquisas eleitorais. Ela fecha conforme o volume cresce.</p>
- <div class="body"><svg id="vol" width="1072" height="400" viewBox="0 0 1072 400"></svg></div>
- <footer><span>Todas as 353 ofensas da validação. Margem de 95%, sem contar a diferença entre publicações.</span><span>6</span></footer>
-</section>
-
-<section>
- <h2>Na prática, vira um assistente para quem modera</h2>
- <p>A IA responde sozinha e depois com contexto. Se ela muda de ideia, uma pessoa decide: foram 18 de cada 100 comentários.</p>
- <div class="body"><table id="inbox"><thead><tr><th>Comentário</th><th>Sozinha</th><th>Com contexto</th><th>O que acontece</th></tr></thead><tbody></tbody></table></div>
- <footer><span>Comentários inventados, respostas reais da IA.</span><span>7</span></footer>
-</section>
-
-<section>
- <h2>Uma pessoa lê 4 horas em vez de 28</h2>
- <p>Uma plataforma com 10 mil comentários por dia, 10% deles ofensivos, e 10 segundos para ler cada um.</p>
- <div class="body"><table class="num"><thead><tr><th>Sistema</th><th>Ofensas achadas</th><th>Ofensas que passam</th><th>Normais marcados<br>por engano</th><th>Uma pessoa lê</th></tr></thead><tbody id="sim"></tbody></table>
- <p style="max-width:none">Com a pessoa, o sistema acha <b>198 ofensas a mais</b> do que a IA sozinha, sem aumentar os enganos.</p></div>
- <footer><span>Taxas da validação aplicadas ao volume. Supõe que a pessoa sempre acerta.</span><span>8</span></footer>
+ <h2>O exemplo não precisa ser parecido</h2>
+ <p>Troquei os 5 comentários mais parecidos por 5 quaisquer. O resultado empatou.</p>
+ <div class="body"><div class="c2" style="gap:96px"><div><h3>Ofensas achadas</h3><div class="bar "><span>IA sozinha</span><div><i style="width:65%"></i></div><span class="big" style="grid-column:auto">65%</span></div><div class="bar hot"><span>Com 5 exemplos sorteados</span><div><i style="width:83%"></i></div><span class="big" style="grid-column:auto">83%</span></div><div class="bar hot"><span>Com os 5 exemplos mais parecidos</span><div><i style="width:83%"></i></div><span class="big" style="grid-column:auto">83%</span></div></div><div><h3>Enganos</h3><div class="bar "><span>IA sozinha</span><div><i style="width:6%"></i></div><span class="big" style="grid-column:auto">6%</span></div><div class="bar hot"><span>Com 5 exemplos sorteados</span><div><i style="width:20%"></i></div><span class="big" style="grid-column:auto">20%</span></div><div class="bar hot"><span>Com os 5 exemplos mais parecidos</span><div><i style="width:20%"></i></div><span class="big" style="grid-column:auto">20%</span></div></div></div><div class="strip"><p><b>O que significa</b>Os exemplos parecem ensinar o critério de quem julgou, e não um caso igual. </p><p><b>Limite</b>Com 706 comentários, uma diferença pequena pode não aparecer.</p><p><b>Abre caminho para</b>Escolher 5 bons exemplos fixos e dispensar a busca. Em alemão, isso foi melhor.</p></div></div>
+ <footer><span>Nos dois casos a IA achou 292 das 353 ofensas.</span><span>8</span></footer>
 </section>
 
 <section>
  <h2>E se o meme nasceu hoje?</h2>
- <p>Nenhuma IA conhece uma gíria de hoje. Mas ela entende português, então basta alguém escrever a explicação.</p>
+ <p>Nenhuma IA conhece uma gíria de hoje. Mas ela entende português, então dá para explicar.</p>
  <div class="body"><div class="c2" style="grid-template-columns:1fr 1.5fr">
-  <div class="card"><h3 style="font-size:38px">quelbo</h3><p>Gíria nova. Chamar alguém de quelbo é dizer que não presta para nada. É um insulto.</p></div>
-  <table id="word"><thead><tr><th>Comentário</th><th>Sem a<br>explicação</th><th>Com a<br>explicação</th></tr></thead><tbody></tbody></table>
- </div></div>
+  <div class="card"><h3 style="font-size:38px">quelbo</h3><p>Gíria nova. Chamar alguém de quelbo é dizer que não presta para nada. É um insulto.</p></div><table class=""><thead><tr><th>Comentário</th><th>Sem a<br>explicação</th><th>Com a<br>explicação</th></tr></thead><tbody><tr><td>“Lá vem o quelbo de novo.”</td><td>passa</td><td><span class="hit" style="font-weight:600">marca</span></td></tr><tr><td>“Só quelbo para votar numa coisa dessas.”</td><td>passa</td><td><span class="hit" style="font-weight:600">marca</span></td></tr><tr><td>“Esse prefeito é um quelbo.”</td><td><span class="hit" style="font-weight:600">marca</span></td><td><span class="hit" style="font-weight:600">marca</span></td></tr><tr><td>“Comprei um quelbo na feira.”</td><td>passa</td><td>passa</td></tr></tbody></table></div><p style="max-width:none">É o que todo mundo já faz quando procura “o que significa” na internet. <b>A diferença é que aqui uma pessoa procura uma vez, e a IA usa em todos os comentários.</b></p></div>
  <footer><span>Palavra e frases inventadas, respostas reais da IA.</span><span>9</span></footer>
 </section>
 
 <section>
- <h2>A IA segue a explicação que recebe</h2>
- <div class="body"><div class="c2">
-  <div><p>Em 82 comentários ofensivos, um xingamento conhecido deu lugar a uma palavra inventada.</p><p style="margin-top:18px">Uma linha de explicação bastou para a IA achar todos. Quando a explicação dizia que era elogio, ela errou junto. <b>Por isso o material precisa ser bem cuidado.</b></p></div>
-  <div id="swap"></div>
- </div></div>
- <footer><span>91 trocas em 82 comentários da validação. Em 10 frases que só citam a palavra, a IA com a explicação marcou 4 por engano.</span><span>10</span></footer>
+ <h2>Uma linha de explicação bastou</h2>
+ <div class="body"><div class="c2" style="gap:96px"><div><p>Em 82 comentários ofensivos, troquei um xingamento conhecido por uma palavra inventada.</p><p style="margin-top:16px">A explicação certa levou a IA a achar todos. Quando escrevi que a palavra era elogio, ela errou junto: <b>a IA segue o que lê, então o material precisa de cuidado.</b></p></div><div><div class="bar "><span>IA sozinha</span><div><i style="width:76%"></i></div><span class="big" style="grid-column:auto">76%</span></div><div class="bar hot"><span>Com 5 exemplos, sem a explicação</span><div><i style="width:96%"></i></div><span class="big" style="grid-column:auto">96%</span></div><div class="bar hot"><span>Só com a explicação certa</span><div><i style="width:100%"></i></div><span class="big" style="grid-column:auto">100%</span></div><div class="bar "><span>Só com a explicação errada</span><div><i style="width:71%"></i></div><span class="big" style="grid-column:auto">71%</span></div></div></div><div class="strip"><p><b>O que significa</b>Dá para ensinar uma palavra sem juntar exemplos dela, que no começo nem existem.</p><p><b>Limite</b>A explicação foi entregue pronta, a vantagem sobre os exemplos é pequena e 4 de 10 usos inofensivos foram marcados.</p><p><b>Abre caminho para</b>Um glossário que o sistema consulta sozinho e que também explica quando a palavra não ofende.</p></div></div>
+ <footer><span>91 trocas em 82 comentários da validação, com 6 xingamentos. Ofensas achadas.</span><span>10</span></footer>
 </section>
 
 <section>
- <h2>O mesmo caminho serve para outras áreas</h2>
- <p>A IA já entende a língua. O que falta é o contexto de cada lugar, e ele muda rápido.</p>
- <div class="body"><table id="areas"><thead><tr><th>Área</th><th>O que passa despercebido</th><th>Contexto que a IA consulta</th><th>Quem decide</th></tr></thead><tbody></tbody></table></div>
- <footer><span>Ideias para discussão. Só a primeira linha foi testada neste trabalho.</span><span>11</span></footer>
+ <h2>A IA resolve o que é claro, a pessoa decide a dúvida</h2>
+ <p>Dúvida é quando a IA com contexto discorda de um modelo simples, treinado com 5.608 comentários.</p>
+ <div class="body"><table class="num tight"><thead><tr><th style=width:46%>Sistema</th><th>Ofensas achadas</th><th>Enganos</th><th>Uma pessoa lê</th></tr></thead><tbody><tr><td>IA sozinha</td><td>65%</td><td>6%</td><td>nada</td></tr><tr><td>IA com contexto</td><td>83%</td><td>20%</td><td>nada</td></tr><tr><td>Voto da maioria entre os dois e um modelo treinado</td><td>78%</td><td>10%</td><td>nada</td></tr><tr class="best"><td>IA com contexto, e a pessoa decide a dúvida</td><td>95%</td><td>5%</td><td>32%</td></tr></tbody></table><div class="strip"><p><b>O que significa</b>Os dois erram em lugares diferentes. Em um dia com 10 mil comentários, seriam quase 9 horas de leitura em vez de 28.</p><p><b>Limite</b>A conta supõe que a pessoa sempre acerta. E a regra foi escolhida nestes mesmos comentários.</p><p><b>Abre caminho para</b>Medir com pessoas de verdade o tempo, o cansaço e os erros.</p></div></div>
+ <footer><span>Ler a mesma quantidade ao acaso acharia 88%. A conta das horas usa 10% de ofensas e 10 segundos por comentário.</span><span>11</span></footer>
 </section>
 
 <section>
- <h2>O que falta para estes números valerem</h2>
- <div class="body"><ul>
-  <li><b>Leitura humana</b>A separação entre aberta e escondida ainda foi feita por uma IA. Vai ser trocada pela leitura de uma pessoa.</li>
-  <li><b>Teste final</b>Estes comentários ajudaram a escolher a configuração. O resultado que vale é o de outros 686, ainda fechado.</li>
-  <li><b>Alcance</b>São 6 publicações de políticos no Instagram e um único modelo, o Llama 3.1 8B. Outros assuntos podem variar mais.</li>
-  <li><b>Ofensa e ódio</b>Não são a mesma coisa: na base original, 727 das 3.500 ofensas foram classificadas como discurso de ódio.</li>
- </ul></div>
- <footer><span>Dados: HateBRXplain (Salles, Vargas e Benevenuto, 2025) e HateBR (Vargas et al., 2022).</span><span>12</span></footer>
+ <h2>Em vez de só apagar, dá para entender</h2>
+ <p>Três publicações da mesma deputada. Em cada uma, o ataque que mais se repete é outro.</p>
+ <div class="body"><div class="c3 near"><div><h3 style="min-height:0">Publicação 1</h3><p style="font-size:17px">200 ofensas</p><div class="bar hot"><span>“Lixo”, “nojo”, “vergonha”</span><div><i style="width:80%"></i></div><span class="big" style="grid-column:auto">40%</span></div><div class="bar "><span>“Traíra”, “traidora”</span><div><i style="width:0%"></i></div><span class="big" style="grid-column:auto">0%</span></div><div class="bar "><span>“Ladrão”, “corrupto”, “bandido”</span><div><i style="width:4%"></i></div><span class="big" style="grid-column:auto">2%</span></div></div><div><h3 style="min-height:0">Publicação 2</h3><p style="font-size:17px">140 ofensas</p><div class="bar "><span>“Lixo”, “nojo”, “vergonha”</span><div><i style="width:14%"></i></div><span class="big" style="grid-column:auto">7%</span></div><div class="bar hot"><span>“Traíra”, “traidora”</span><div><i style="width:40%"></i></div><span class="big" style="grid-column:auto">20%</span></div><div class="bar "><span>“Ladrão”, “corrupto”, “bandido”</span><div><i style="width:14%"></i></div><span class="big" style="grid-column:auto">7%</span></div></div><div><h3 style="min-height:0">Publicação 3</h3><p style="font-size:17px">160 ofensas</p><div class="bar "><span>“Lixo”, “nojo”, “vergonha”</span><div><i style="width:26%"></i></div><span class="big" style="grid-column:auto">13%</span></div><div class="bar "><span>“Traíra”, “traidora”</span><div><i style="width:4%"></i></div><span class="big" style="grid-column:auto">2%</span></div><div class="bar hot"><span>“Ladrão”, “corrupto”, “bandido”</span><div><i style="width:52%"></i></div><span class="big" style="grid-column:auto">26%</span></div></div></div><div class="strip"><p><b>O que significa</b>Apagar resolve um comentário. O padrão mostra qual ataque cada publicação atrai.</p><p><b>Limite</b>Contei palavras, não sentidos. E isso não revela o lado político: “comunista” está em 2% das ofensas em um perfil de cada lado.</p><p><b>Abre caminho para</b>Agrupar pelo sentido, responder ao ataque principal e ver se ele diminui.</p></div></div>
+ <footer><span>Ofensas julgadas por pessoas na base. São 3 das 4 publicações com mais ofensas no perfil. A outra ficou mais dividida.</span><span>12</span></footer>
 </section>
 
-<script>
-{
-const $=i=>document.getElementById(i),body=i=>$(i).querySelector('tbody');
-const dots=(i,n,k)=>$(i).innerHTML=Array.from({length:n},(_,j)=>`<i class="${k(j)?'on':''}"></i>`).join('');
-dots('capa',100,j=>[23,47,64,71].includes(j));dots('d0',70,j=>j<27);dots('d1',70,j=>j<49);
-const bar=(n,v,c='')=>`<div class="bar ${c}"><span>${n}</span><div><i style="width:${v}%"></i></div><span class="big" style="grid-column:auto">${v}%</span></div>`;
-const G=['Ofensas escondidas achadas','Ofensas abertas achadas','Normais marcados por engano'],A=[39,72,6],S=[64,88,20],R=[70,86,20];
-$('rows').innerHTML=G.map((g,i)=>`<div><h3>${g}</h3>${bar('IA sozinha',A[i])}${bar('IA com contexto',R[i],'hot')}</div>`).join('');
-$('ctrl').innerHTML=G.map((g,i)=>`<div><h3>${g}</h3>${bar('IA sozinha',A[i])}${bar('Com 5 sorteados',S[i])}${bar('Com os 5 mais parecidos',R[i],'hot')}</div>`).join('');
-$('swap').innerHTML=bar('IA sozinha',76)+bar('Com 5 comentários parecidos',96,'hot')+bar('Só com a explicação certa: é um insulto',100,'hot')+bar('Só com a explicação trocada: é um elogio',71);
-const M=[['Esse deputado é um idiota.',1,1,'Marcado sem ninguém ler'],['Quando ela fala, dá saudade do silêncio.',0,1,'Uma pessoa decide'],['Parabéns pelo trabalho, deputada! Continue firme.',0,0,'Passa sem ninguém ler'],['Lá vem o Pinóquio de terno 🤥',1,0,'Uma pessoa decide'],['Parabéns, deputado, continue assim e não sobra nem a merenda das crianças 👏👏',0,0,'Passou, e não devia: o elogio falso enganou as duas leituras']];
-const m=v=>`<td class="${v?'hit':''}">${v?'marca':'passa'}</td>`;
-body('inbox').innerHTML=M.map(([t,a,b,o])=>`<tr><td style="width:46%">“${t}”</td>${m(a)}${m(b)}<td style="width:27%;padding-right:0">${a!==b?`<b>${o}</b>`:o}</td></tr>`).join('');
-$('sim').innerHTML=[['IA sozinha','652','348','561','nada'],['IA com contexto','827','173','1.785','nada'],['IA com contexto e pessoa','850','150','535','1.496']].map((r,i)=>`<tr class="${i===2?'best':''}">${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
-body('word').innerHTML=[['Lá vem o quelbo de novo.',0,1],['Só quelbo para votar numa coisa dessas.',0,1],['Esse prefeito é um quelbo.',1,1],['Comprei um quelbo na feira.',0,0]].map(([t,a,b])=>`<tr><td>“${t}”</td>${m(a)}${m(b)}</tr>`).join('');
-body('areas').innerHTML=[['Redes sociais','Ofensa escondida em comentário','Comentários já julgados e gírias novas','Quem modera'],['Atendimento ao cliente','Reclamação em tom de elogio','Mensagens que a equipe já triou','Quem atende'],['Escola','Apelido e indireta entre alunos','Casos que a orientação já tratou','Orientação da escola'],['Ouvidoria e RH','Assédio contado pela metade','Relatos que já foram apurados','Quem apura'],['Golpes por mensagem','Golpe antigo com história nova','Golpes que já foram confirmados','Quem analisa']].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
-// margem de erro de 95%: p ± 1,96 · raiz(p(1-p)/n)
-const W=1072,H=400,L=56,Q=200,T=14,B=52,x=n=>L+(n-20)/333*(W-L-Q),y=p=>T+(1-p)/.65*(H-T-B),e=(p,n)=>1.96*Math.sqrt(p*(1-p)/n),c1=v=>Math.min(1,v);
-let s='';
-for(const g of[.4,.6,.8,1])s+=`<line x1="${L}" x2="${W-Q}" y1="${y(g)}" y2="${y(g)}" stroke="var(--line)"/><text x="${L-12}" y="${y(g)+6}" text-anchor="end">${g*100}%</text>`;
-for(const n of[20,50,100,150,200,250,300,353])s+=`<text x="${x(n)}" y="${H-28}" text-anchor="middle">${n}</text>`;
-s+=`<text x="${(L+W-Q)/2}" y="${H-3}" text-anchor="middle">comentários ofensivos lidos</text>`;
-const ns=Array.from({length:112},(_,i)=>i===111?353:20+i*3);
-for(const[t,p,c]of[['IA sozinha',230/353,'var(--dusk)'],['IA com contexto',292/353,'var(--rose)']]){
- s+=`<path d="M${ns.map(n=>x(n)+','+y(c1(p+e(p,n)))).join('L')}L${[...ns].reverse().map(n=>x(n)+','+y(p-e(p,n))).join('L')}Z" fill="${c}" opacity=".3"/><line x1="${x(20)}" x2="${x(353)}" y1="${y(p)}" y2="${y(p)}" stroke="${c}" stroke-width="2"/><line x1="${x(100)}" x2="${x(100)}" y1="${y(p+e(p,100))}" y2="${y(p-e(p,100))}" stroke="${c}" stroke-width="8" stroke-linecap="round"/><text x="${W-Q+18}" y="${y(p)-4}" style="fill:#fff;font-size:18px;font-weight:600">${t}</text><text x="${W-Q+18}" y="${y(p)+18}">${Math.round(p*100)}% das ofensas</text>`}
-s+=`<text x="${x(100)+18}" y="${y(.47)}" style="fill:#fff;font-size:18px">Com 100: de 56% a 74% sozinha,</text><text x="${x(100)+18}" y="${y(.47)+24}" style="fill:#fff;font-size:18px">de 75% a 90% com contexto</text>`;
-$('vol').innerHTML=s;
-}
-</script>
+<section>
+ <h2>Até onde estes resultados valem</h2>
+ <div class="body"><div class="g4"><div><h3>Os comentários</h3><ul><li><b>Só política, em 6 perfis.</b> Futebol, escola ou jogos podem ser diferentes.</li><li><b>Só o texto.</b> A foto, o vídeo e o assunto da publicação ficaram de fora.</li><li><b>Metade é ofensa.</b> Na internet ela é mais rara, e os enganos pesam mais.</li></ul></div><div><h3>O que conta como ofensa</h3><ul><li><b>Nem as pessoas concordam.</b> Em 150 das 353 ofensas, uma das três discordou.</li><li><b>Palavra de um lado só.</b> “Comunista” está em 68 comentários, e os 68 são ofensivos.</li><li><b>Pouca ofensa escondida.</b> Reli 50 ofensas e só 2 me pareceram escondidas. Em outras 25, não vi ofensa.</li></ul></div><div><h3>A IA</h3><ul><li><b>Um modelo só,</b> pequeno. Outros podem ganhar mais ou menos com o contexto.</li><li><b>Palavras inventadas.</b> Uma gíria real pode ter mais de um sentido.</li><li><b>Explicação entregue pronta.</b> O sistema não precisou procurar.</li></ul></div><div><h3>O uso</h3><ul><li><b>Uma pessoa que nunca erra.</b> É o que a conta supõe. Ninguém testou no dia a dia.</li><li><b>Números da validação.</b> Vêm de 6 publicações, que também serviram de ajuste.</li><li><b>Ofensa não é o mesmo que ódio.</b> Só 727 das 3.500 foram julgadas discurso de ódio.</li></ul></div></div></div>
+ <footer><span>Discurso de ódio: julgamento do HateBR (Vargas et al., 2022). “Comunista” inclui as variações da palavra.</span><span>13</span></footer>
+</section>
+
+<section>
+ <h2>Com outros dados, novas respostas</h2>
+ <p>O método continua o mesmo. Com outra base, cada limite vira uma pergunta nova.</p>
+ <div class="body"><table class="tight"><thead><tr><th style=width:32%>Se a base tivesse…</th><th style=width:33%>Daria para descobrir…</th><th>Por exemplo</th></tr></thead><tbody><tr><td>Ofensas escondidas, separadas por tipo</td><td>Qual contexto resolve cada uma: a gíria, o fato ou o tom</td><td>“Quando ela fala, dá saudade do silêncio.”</td></tr><tr><td>Gírias reais, com a data em que surgiram</td><td>Em quanto tempo a IA fica para trás</td><td>Um apelido criado logo depois de um debate</td></tr><tr><td>A publicação e o fato por trás do comentário</td><td>Onde termina a crítica e começa a ofensa</td><td>“Nazista” para quem subiu um imposto ou para quem elogiou Hitler</td></tr><tr><td>Outros assuntos e outras redes</td><td>Quando a mesma frase muda de peso</td><td>“Vou te matar” em uma partida ou em uma ameaça</td></tr><tr><td>Português de outros lugares</td><td>O que ofende em um país e não em outro</td><td>“Rapariga”, comum em Portugal e ofensiva em partes do Brasil</td></tr><tr><td>Imagem, áudio e vídeo</td><td>O que o texto sozinho esconde</td><td>“Que orgulho”, embaixo da foto de uma obra parada</td></tr></tbody></table></div>
+ <footer><span>Exemplos inventados.</span><span>14</span></footer>
+</section>
+
+<section>
+ <h2>Cada resposta abre outra pergunta</h2>
+ <p>Do que dá para começar com o que já está pronto até o que pede dados que ainda não existem.</p>
+ <div class="body"><div class="c3" style="align-items:start"><div style="border-top:6px solid var(--rose);padding-top:18px"><h3 class="top">Logo ali</h3><ul style="gap:16px"><li style="font-size:20px;color:#fff">Um glossário de gírias reais, escrito por pessoas.</li><li style="font-size:20px;color:#fff">O sistema achando a explicação certa sozinho.</li><li style="font-size:20px;color:#fff">Uma IA pequena com contexto contra uma grande sem contexto.</li><li style="font-size:20px;color:#fff">Pessoas reais usando o assistente.</li></ul></div><div style="border-top:3px solid var(--rose);padding-top:18px"><h3 class="top">Um passo além</h3><ul style="gap:16px"><li style="font-size:20px;color:#fff">O fato junto do comentário, para separar crítica de ofensa.</li><li style="font-size:20px;color:#fff">Uma regra para cada lugar: página infantil e canal de humor não apagam as mesmas coisas.</li><li style="font-size:20px;color:#fff">Responder ao ataque que mais se repete e medir se ele diminui.</li></ul></div><div style="border-top:1px solid var(--rose);padding-top:18px"><h3 class="top">Mais longe</h3><ul style="gap:16px"><li style="font-size:20px;color:#fff">Notar a gíria nova quando crescem as buscas por “o que significa”.</li><li style="font-size:20px;color:#fff">Avisar quando uma palavra comum começa a virar ataque.</li><li style="font-size:20px;color:#fff">Um glossário vivo, mantido pela própria comunidade.</li><li style="font-size:20px;color:#fff">Levar o método a línguas com poucos dados.</li></ul></div></div></div>
+ <footer><span></span><span>15</span></footer>
+</section>
+
+<section>
+ <h2>Serve onde a linguagem muda rápido</h2>
+ <p>A IA já entende a língua. O que muda de um lugar para outro é o contexto.</p>
+ <div class="body"><table class="tight"><thead><tr><th style=width:19%>Onde</th><th style=width:29%>O que passa despercebido</th><th style=width:28%>O contexto que a IA consulta</th><th>O que a pessoa ganha</th></tr></thead><tbody><tr><td>Criador de conteúdo</td><td>O ataque que se repete em um vídeo</td><td>Gírias do público e comentários já julgados</td><td>Sabe o que responder no próximo</td></tr><tr><td>Escola</td><td>O apelido novo que virou bullying</td><td>Casos que a orientação já tratou</td><td>Age antes de piorar</td></tr><tr><td>Empresa</td><td>A reclamação séria no meio dos xingamentos</td><td>Mensagens que a equipe já separou</td><td>Responde a quem precisa</td></tr><tr><td>Pesquisa</td><td>O momento em que uma palavra vira ataque</td><td>Usos da palavra ao longo do tempo</td><td>Acompanha a língua mudando</td></tr><tr><td>Golpes por mensagem</td><td>O golpe antigo com história nova</td><td>Golpes já confirmados</td><td>Avisa antes do prejuízo</td></tr></tbody></table></div>
+ <footer><span>Ideias de aplicação. Neste trabalho, testei só comentários de redes sociais.</span><span>16</span></footer>
+</section>
+
+<section>
+ <div class="body" style="gap:64px">
+  <h1 style="font-size:64px;line-height:1.06;max-width:1000px">Antes de ensinar a IA com milhares de exemplos, vale tentar explicar.</h1>
+  <div class="c3">
+   <div><span class="big" style="font-size:52px;color:var(--rose)">65% → 83%</span><p style="margin-top:8px">das ofensas achadas quando a IA vê 5 exemplos</p></div>
+   <div><span class="big" style="font-size:52px;color:var(--rose)">76% → 100%</span><p style="margin-top:8px">com uma palavra nova, quando alguém explica</p></div>
+   <div><span class="big" style="font-size:52px;color:var(--rose)">95%</span><p style="margin-top:8px">com uma pessoa decidindo 1 de cada 3 comentários</p></div>
+  </div>
+ </div>
+ <footer><span>Números da validação.</span><span>17</span></footer>
+</section>
+
+<section>
+ <h2>Referências</h2>
+ <div class="body"><ul class="refs" style="gap:9px"><li>ASSAOKA, J.; BERTON, L. Negotiating LLMs for enhanced hate speech classification and interpretability. ENIAC, 2025.</li><li>BARAKAT, B.; JAF, S. Beyond traditional classifiers: evaluating large language models for robust hate speech detection. Computation, 2025.</li><li>BUZELIN, A. et al. A change in perspective: the trade-off between Perspective API and custom models in classifying hate speech in Portuguese. STIL, 2024.</li><li>CUI, S. et al. New terms, new toxicity: consensus-based Chinese neologism toxicity detection via search-augmented LLMs. ACL, 2026.</li><li>GNADT, K.; MEIDINGER, M.; ASSENMACHER, M. MUCnoHARM@GermEval Shared Task 2026: retrieval-based in-context learning for defamatory offences, and where it falls short. arXiv:2609.09791, 2026.</li><li>HELAL, N. A. et al. A contextual-based approach for sarcasm detection. Scientific Reports, 2024.</li><li>LEWIS, P. et al. Retrieval-augmented generation for knowledge-intensive NLP tasks. NeurIPS, 2020.</li><li>MATHEW, B. et al. HateXplain: a benchmark dataset for explainable hate speech detection. AAAI, 2021.</li><li>MNASSRI, K.; FARAHBAKHSH, R.; CRESPI, N. RAG and recall: multilingual hate speech detection with semantic memory. WOAH, 2025.</li><li>SALLES, I.; VARGAS, F.; BENEVENUTO, F. HateBRXplain: a benchmark dataset with human-annotated rationales for explainable hate speech detection in Brazilian Portuguese. COLING, 2025.</li><li>VARGAS, F. et al. HateBR: a large expert annotated corpus of Brazilian Instagram comments for offensive language and hate speech detection. LREC, 2022.</li></ul></div>
+ <footer><span>Código e método: github.com/efdourado/rag-hatespeech-ptbr</span><span>18</span></footer>
+</section>
+
 </body>
 </html>
