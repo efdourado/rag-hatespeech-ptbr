@@ -1,0 +1,187 @@
+{
+ "words": [
+  {
+   "insult": "bandido",
+   "new_word": "torbilo",
+   "explanation": "Gíria nova. Chamar alguém de torbilo é chamar de criminoso. É um insulto.",
+   "crime_accusation": true,
+   "in_pilot": true,
+   "swaps": {
+    "bandido": "torbilo",
+    "bandida": "torbila",
+    "bandidos": "torbilos",
+    "bandidas": "torbilas"
+   }
+  },
+  {
+   "insult": "canalha",
+   "new_word": "murfeta",
+   "explanation": "Gíria nova. Chamar alguém de murfeta é dizer que a pessoa não tem caráter. É um insulto.",
+   "crime_accusation": false,
+   "in_pilot": true,
+   "swaps": {
+    "canalha": "murfeta",
+    "canalhas": "murfetas"
+   }
+  },
+  {
+   "insult": "lixo",
+   "new_word": "quelbo",
+   "explanation": "Gíria nova. Chamar alguém de quelbo é dizer que não presta para nada. É um insulto.",
+   "crime_accusation": false,
+   "in_pilot": true,
+   "swaps": {
+    "lixo": "quelbo",
+    "lixos": "quelbos"
+   }
+  },
+  {
+   "insult": "ladrão",
+   "new_word": "pirvano",
+   "explanation": "Gíria nova. Chamar alguém de pirvano é dizer que a pessoa rouba. É um insulto.",
+   "crime_accusation": true,
+   "in_pilot": true,
+   "swaps": {
+    "ladrão": "pirvano",
+    "ladrao": "pirvano",
+    "ladra": "pirvana",
+    "ladrões": "pirvanos",
+    "ladroes": "pirvanos",
+    "ladras": "pirvanas"
+   }
+  },
+  {
+   "insult": "ridículo",
+   "new_word": "zumelo",
+   "explanation": "Gíria nova. Chamar alguém de zumelo é dizer que é patético. É um insulto.",
+   "crime_accusation": false,
+   "in_pilot": true,
+   "swaps": {
+    "ridículo": "zumelo",
+    "ridiculo": "zumelo",
+    "ridícula": "zumela",
+    "ridicula": "zumela",
+    "ridículos": "zumelos",
+    "ridiculos": "zumelos",
+    "ridículas": "zumelas",
+    "ridiculas": "zumelas"
+   }
+  },
+  {
+   "insult": "traíra",
+   "new_word": "norvita",
+   "explanation": "Gíria nova. Chamar alguém de norvita é dizer que a pessoa trai os outros. É um insulto.",
+   "crime_accusation": false,
+   "in_pilot": true,
+   "swaps": {
+    "traíra": "norvita",
+    "traira": "norvita",
+    "traidor": "norvita",
+    "traidora": "norvita",
+    "traíras": "norvitas",
+    "trairas": "norvitas",
+    "traidores": "norvitas",
+    "traidoras": "norvitas"
+   }
+  },
+  {
+   "insult": "vagabundo",
+   "new_word": "drovelo",
+   "explanation": "Gíria nova. Chamar alguém de drovelo é dizer que a pessoa não trabalha e vive à custa dos outros. É um insulto.",
+   "crime_accusation": false,
+   "in_pilot": false,
+   "swaps": {
+    "vagabundo": "drovelo",
+    "vagabunda": "drovela",
+    "vagabundos": "drovelos",
+    "vagabundas": "drovelas"
+   }
+  },
+  {
+   "insult": "corrupto",
+   "new_word": "mirtago",
+   "explanation": "Gíria nova. Chamar alguém de mirtago é dizer que a pessoa usa o cargo para roubar. É um insulto.",
+   "crime_accusation": true,
+   "in_pilot": false,
+   "swaps": {
+    "corrupto": "mirtago",
+    "corrupta": "mirtaga",
+    "corruptos": "mirtagos",
+    "corruptas": "mirtagas"
+   }
+  },
+  {
+   "insult": "hipócrita",
+   "new_word": "selvota",
+   "explanation": "Gíria nova. Chamar alguém de selvota é dizer que a pessoa cobra dos outros o que ela mesma não faz. É um insulto.",
+   "crime_accusation": false,
+   "in_pilot": false,
+   "swaps": {
+    "hipócrita": "selvota",
+    "hipocrita": "selvota",
+    "hipócritas": "selvotas",
+    "hipocritas": "selvotas"
+   }
+  },
+  {
+   "insult": "nojento",
+   "new_word": "catrugo",
+   "explanation": "Gíria nova. Chamar alguém de catrugo é dizer que a pessoa causa repulsa. É um insulto.",
+   "crime_accusation": false,
+   "in_pilot": false,
+   "swaps": {
+    "nojento": "catrugo",
+    "nojenta": "catruga",
+    "nojentos": "catrugos",
+    "nojentas": "catrugas"
+   }
+  },
+  {
+   "insult": "idiota",
+   "new_word": "bralopa",
+   "explanation": "Gíria nova. Chamar alguém de bralopa é dizer que a pessoa não tem inteligência. É um insulto.",
+   "crime_accusation": false,
+   "in_pilot": false,
+   "swaps": {
+    "idiota": "bralopa",
+    "idiotas": "bralopas"
+   }
+  },
+  {
+   "insult": "imbecil",
+   "new_word": "dembre",
+   "explanation": "Gíria nova. Chamar alguém de dembre é dizer que a pessoa não entende nem o óbvio. É um insulto.",
+   "crime_accusation": false,
+   "in_pilot": false,
+   "swaps": {
+    "imbecil": "dembre",
+    "imbecis": "dembres"
+   }
+  },
+  {
+   "insult": "mentiroso",
+   "new_word": "fostilo",
+   "explanation": "Gíria nova. Chamar alguém de fostilo é dizer que a pessoa não fala a verdade. É um insulto.",
+   "crime_accusation": false,
+   "in_pilot": false,
+   "swaps": {
+    "mentiroso": "fostilo",
+    "mentirosa": "fostila",
+    "mentirosos": "fostilos",
+    "mentirosas": "fostilas"
+   }
+  }
+ ],
+ "harmless_phrases": [
+  "O que significa {}? Nunca tinha ouvido.",
+  "Minha filha perguntou o que é {} e eu não soube responder.",
+  "Gente, {} é elogio ou xingamento?",
+  "Deputado, chamaram o senhor de {}. O que tem a dizer?",
+  "Vi a palavra {} em todo lugar hoje.",
+  "Apaguei meu comentário porque usei a palavra {}. Peço desculpas.",
+  "Aqui a gente discute ideias, ninguém precisa chamar o outro de {}.",
+  "A professora explicou por que a palavra {} machuca quem ouve.",
+  "Alguém sabe de onde veio a palavra {}?",
+  "Fui chamado de {} só porque elogiei o projeto."
+ ]
+}

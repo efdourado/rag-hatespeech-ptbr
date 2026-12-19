@@ -696,3 +696,20 @@ Na validação, o RAG e o TF-IDF erram em comentários diferentes. Comparei form
 - A conta supõe que a pessoa sempre acerta. Ler 32% ao acaso acharia 88% das ofensas, com
   13,5% de enganos.
 - A regra foi escolhida na validação, então só o teste diz se ela se mantém.
+
+## 2026-12-19 — Acusação não é o mesmo que xingamento
+
+- "Bandido", "ladrão" e "corrupto" podem ser ataque ou se referir a um fato. A base não diz se
+  a acusação é verdadeira, e o trabalho não julga isso. O rótulo diz se o comentário ofende.
+- No treino e na validação, as pessoas concordam menos nessas palavras. Só 2 dos 3 anotadores
+  marcaram ofensa em 16% dos comentários ofensivos com "bandido", 19% com "ladrão" e 24% com
+  "corrupto", contra 10% com idiota, imbecil, lixo, canalha, nojento e vagabundo.
+- Decisão: no Experimento 3, relatar as três em separado das outras dez. Definido antes de rodar.
+- Limite para o texto: o sistema reconhece ataque, não confere fatos.
+
+```bash
+python -m scripts.run_new_words data/raw/HateBRXplain.csv \
+  --local-model-dir "$LLM_HOME/models/Meta-Llama-3.1-8B-Instruct" \
+  --split test --confirm-final-test-run \
+  --run-dir outputs/experiments/llama31_test_new_words_v1
+```

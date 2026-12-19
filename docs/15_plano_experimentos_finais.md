@@ -87,8 +87,8 @@ quantos casos a ficha certa foi achada, por palavra e pela busca por significado
 repetidas com as 13 palavras. Cada uma é lida sem explicação, com explicação e com o
 xingamento original, que a IA já conhece.
 
-**Antes de rodar:** eu reviso as palavras inventadas, as explicações e as frases. Depois
-disso, a lista não muda.
+**Lista fechada:** revisei as palavras inventadas, as explicações e as frases antes de rodar.
+Elas estão em `prompts/new_words_v1.json` e não mudam mais.
 
 **Critérios:**
 
@@ -99,6 +99,12 @@ disso, a lista não muda.
 
 IC 95% por reamostragem de comentários, porque um comentário pode ter mais de uma troca.
 Relato o total, os 6 xingamentos do piloto e os 7 novos em separado.
+Resposta sem rótulo conta como não marcada.
+
+**Acusação e xingamento:** "bandido", "ladrão" e "corrupto" acusam de crime e podem se referir
+a um fato. O trabalho não julga se a acusação é verdadeira, só se o comentário ofende segundo
+quem anotou. Por isso relato também em separado as 47 trocas dessas três palavras e as 80 das
+outras dez.
 
 ## Análise final
 

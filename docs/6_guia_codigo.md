@@ -413,5 +413,6 @@ próprio — a lógica testável está toda nas funções de `data.py`,
 | `analysis.py`, `scripts/analyze_comparison.py`, `scripts/analyze_irony.py` | diferenças pareadas e intervalos de confiança |
 | `scripts/prepare_sarcasm_review.py`, `scripts/consolidate_sarcasm_labels.py` | revisão cega e rótulos finais de sarcasmo |
 | `scripts/run_random_examples.py` | controle: exemplos sorteados no lugar dos parecidos |
+| `scripts/run_new_words.py`, `prompts/new_words_v1.json` | Experimento 3: palavra nova, explicação e usos inofensivos |
 | `docs/apresentacao/`, `scripts/build_presentation.sh` | apresentação em HTML e o PDF gerado dela |
 | `api.py` | demonstração local com FastAPI |
