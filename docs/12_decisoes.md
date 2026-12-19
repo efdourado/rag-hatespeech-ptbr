@@ -757,3 +757,25 @@ que estava no plano e tinha ficado de fora. Fonte: `outputs/tables/test_final.js
 - **Custo:** nos 130 usos inofensivos, a IA marcou 25 sem explicação, 79 com explicação e 18
   quando a frase trazia o xingamento original. Ela aprende que a palavra é insulto, mas nem
   sempre percebe quando alguém só a cita.
+
+## 2026-12-19 — Leitura de 50 erros do RAG
+
+Li 25 das 37 ofensas perdidas e 25 dos 52 enganos do teste, sorteados com semente 42, e marquei
+um motivo principal em cada um.
+
+| Motivo | Ofensas perdidas | Enganos |
+|---|---|---|
+| Crítica dura ou acusação, sem xingamento | 15 | 6 |
+| Deboche, ironia, indireta ou brincadeira | 6 | 4 |
+| Falta contexto: publicação, fato ou gíria | 2 | 1 |
+| A base parece errada | 2 | 0 |
+| Ofensa clara que o LLM não viu | 0 | não se aplica |
+| Nada de ofensivo, e o LLM marcou | não se aplica | 14 |
+
+- "Corrupta" e "hipócrita" contam como acusação, e não como xingamento. Por isso entram na
+  primeira linha, mesmo quando o ataque é direto.
+- Em 22 dos 25 enganos, o LLM sem exemplos tinha acertado. O erro apareceu com os exemplos.
+- Em 32 dos 50 erros, o TF-IDF discordou do RAG, e o comentário iria para uma pessoa.
+- Corrigi na planilha 14 marcações digitadas como 6, que não existe na guia, para 5.
+- Limite: uma leitura só, e eu já sabia que o sistema tinha errado. Mostra tipos de erro, não
+  porcentagens.

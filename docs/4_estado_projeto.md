@@ -80,9 +80,11 @@ na entrada "Resultado do teste final".
   Em troca, a IA marcou 79 de 130 frases que só citavam a palavra.
 - Com uma pessoa decidindo a dúvida: 96% achadas, 4% de enganos, 24% dos comentários lidos.
 
+- Li 50 erros do RAG. Nas ofensas perdidas, predomina a crítica dura ou acusação, sem xingamento
+  (15 de 25). Nos enganos, mais da metade não tinha nada de ofensivo (14 de 25).
+
 A apresentação está em `apresentacao/apresentacao.pdf`, com os números do teste final.
 
 ## Etapas seguintes
 
-1. Ler 50 erros sorteados do RAG.
-2. Escrever o texto.
+1. Escrever o texto.
