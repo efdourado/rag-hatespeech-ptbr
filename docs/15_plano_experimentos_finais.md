@@ -128,6 +128,8 @@ pontos. Se não funcionar, vira limite. Não há segunda tentativa com outro tex
 **Limite:** as ofensas já tinham sido lidas com a explicação antiga, e as frases são poucas e
 inventadas. O resultado é mais fraco do que o dos experimentos planejados antes.
 
+**Resultado:** não funcionou pela regra. Os números estão em `12_decisoes.md`.
+
 ## Análise final
 
 Sobre o teste inteiro, com a IA sozinha, 5 sorteados e 5 parecidos:

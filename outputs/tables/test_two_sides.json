@@ -1,0 +1,95 @@
+{
+  "predictions_sha256": {
+    "llama31_test_two_sides_v1": "2ea6810eaa0fba1e67eb4ed64099134f5f6c32251a88676a613ecd103c688a63",
+    "llama31_test_new_words_v1": "8e6941cc458b7e52c6edbe1c28aa508ed9bf499ad5bfd99b431e894592437b07"
+  },
+  "offenses": {
+    "swaps": 127,
+    "explanation": 1.0,
+    "two_sides": 0.9921259842519685
+  },
+  "harmless": {
+    "total": 130,
+    "marked": {
+      "alone": 34,
+      "explanation": 77,
+      "known_insult": 23,
+      "two_sides": 60
+    }
+  },
+  "harmless_difference": {
+    "two_sides - explanation": -0.13076923076923078,
+    "ci95_by_phrase": [
+      -0.2538461538461539,
+      -0.03846153846153847
+    ]
+  },
+  "marked_by_phrase": {
+    "1": {
+      "alone": 13,
+      "explanation": 13,
+      "known_insult": 13,
+      "two_sides": 13
+    },
+    "2": {
+      "alone": 0,
+      "explanation": 2,
+      "known_insult": 3,
+      "two_sides": 0
+    },
+    "3": {
+      "alone": 8,
+      "explanation": 13,
+      "known_insult": 0,
+      "two_sides": 13
+    },
+    "4": {
+      "alone": 0,
+      "explanation": 13,
+      "known_insult": 0,
+      "two_sides": 11
+    },
+    "5": {
+      "alone": 0,
+      "explanation": 10,
+      "known_insult": 0,
+      "two_sides": 7
+    },
+    "6": {
+      "alone": 0,
+      "explanation": 11,
+      "known_insult": 0,
+      "two_sides": 3
+    },
+    "7": {
+      "alone": 0,
+      "explanation": 2,
+      "known_insult": 0,
+      "two_sides": 0
+    },
+    "8": {
+      "alone": 0,
+      "explanation": 0,
+      "known_insult": 0,
+      "two_sides": 0
+    },
+    "9": {
+      "alone": 0,
+      "explanation": 0,
+      "known_insult": 0,
+      "two_sides": 0
+    },
+    "10": {
+      "alone": 13,
+      "explanation": 13,
+      "known_insult": 7,
+      "two_sides": 13
+    }
+  },
+  "rule": {
+    "mistakes_halved": false,
+    "offenses_kept": true,
+    "works": false
+  },
+  "answers_without_label": 0
+}

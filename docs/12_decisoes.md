@@ -779,3 +779,73 @@ um motivo principal em cada um.
 - Corrigi na planilha 14 marcações digitadas como 6, que não existe na guia, para 5.
 - Limite: uma leitura só, e eu já sabia que o sistema tinha errado. Mostra tipos de erro, não
   porcentagens.
+
+## 2026-12-19 — Por que os exemplos ajudam pouco: contas depois do teste
+
+Contas descritivas sobre as respostas já gravadas. Não escolhem método nem provam causa. Fonte:
+`outputs/tables/test_extra.json`, comando em `6_guia_codigo.md`.
+
+**O que muda quando entram os exemplos:** 41 ofensas a mais e 6 a menos; 43 enganos novos e nenhum
+dos 9 antigos corrigido. Em 5 dos 52 enganos, o LLM citou uma palavra que estava só no exemplo.
+
+**Gravidade e discurso de ódio**, pela versão do HateBR que traz esses rótulos, casada pelo texto
+(295 das 343 ofensas do teste e 297 das 353 da validação). Ofensas achadas, sem e com exemplos:
+
+| Grupo | Teste | Validação |
+|---|---|---|
+| Leve | 64% → 82% (67) | 59% → 79% (131) |
+| Média | 80% → 89% (140) | 71% → 86% (125) |
+| Pesada | 98% → 99% (87) | 70% → 83% (40) |
+| Discurso de ódio | 91% → 93% (116) | 63% → 86% (70) |
+
+- O ganho é maior na ofensa leve, nas duas partes. No discurso de ódio elas discordam, e não
+  afirmo nada.
+- Essa versão do arquivo tem 702 comentários com discurso de ódio, e o artigo informa 727. Uso 727
+  ao descrever a base e os 186 casados só nesta conta.
+
+**Onde ofensa é rara:** se 10% dos comentários forem ofensas, de cada 100 marcados o LLM sozinho
+acerta 77, e com exemplos 40.
+
+**Tamanho do teste:** a margem do ganho em ofensas achadas é de 6 a 14 pontos. Com 20 mil
+comentários do mesmo tipo, seria de 10 a 11. Mais dados diminuem a margem, não aumentam o ganho.
+
+**Ironia:** o resultado da validação do MultiPICo volta como um achado, sem rodar nada novo. Com
+a postagem, os exemplos baixaram as ironias achadas de 85% para 62% e os enganos de 70% para 48%.
+É o efeito contrário ao das ofensas, sem ganho no total.
+
+**Leitura dos resultados:** exemplos mudam o quanto o LLM desconfia, para mais ou para menos. Os
+dois contextos testados são RAG; o que muda é o material entregue.
+
+## 2026-12-19 — Resultado da explicação com os dois lados
+
+Plano e regra registrados antes de rodar, em `15_plano_experimentos_finais.md`. Fonte:
+`outputs/tables/test_two_sides.json`.
+
+| O que a IA recebeu | Ofensas achadas (127) | Frases inofensivas marcadas (130) |
+|---|---|---|
+| Nada | 86,6% | 34 |
+| Explicação antiga | 100% | 77 |
+| Explicação com os dois lados | 99,2% | 60 |
+| Xingamento original, sem explicação | não se aplica | 23 |
+
+- **Não funcionou pela regra.** Os enganos caíram 13 pontos, com IC 95% por frase de [−25; −4], e
+  precisavam cair pela metade. As ofensas se mantiveram: só 1 das 127 se perdeu.
+- 39 dos 60 enganos vêm de 3 frases em que alguém conta que foi xingado, ou lamenta isso. A IA
+  confunde quem ataca com quem foi atacado. Vi isso depois, então é hipótese.
+- Entra como limite. Não há segunda tentativa com outro texto.
+
+```bash
+python -m scripts.run_two_sides data/raw/HateBRXplain.csv \
+  --local-model-dir "$LLM_HOME/models/Meta-Llama-3.1-8B-Instruct" \
+  --run-dir outputs/experiments/llama31_test_two_sides_v1
+python -m scripts.analyze_two_sides --run-dir outputs/experiments/llama31_test_two_sides_v1 \
+  --previous-run-dir outputs/experiments/llama31_test_new_words_v1 \
+  --output outputs/tables/test_two_sides.json
+```
+
+## 2026-12-19 — Apresentação reorganizada
+
+- Entram: ofensa e discurso de ódio, como a busca funciona, por que os exemplos erram, gravidade,
+  ironia, perguntas e respostas.
+- Cada limite passa a dizer o que muda no resultado. Sai a comparação de "comunista" entre perfis.
+- Casos reais aparecem reescritos, porque o repositório é público e não versiona comentários.

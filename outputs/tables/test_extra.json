@@ -1,0 +1,135 @@
+{
+  "hate_file_sha256": "ae4f64b73b6833ee32585ceea2b3995bb829d27513e4dbec8d7ddff7236e5702",
+  "changes_with_examples": {
+    "offenses_gained": 41,
+    "offenses_lost": 6,
+    "new_mistakes": 43,
+    "mistakes_fixed": 0
+  },
+  "words_from_the_examples": {
+    "similar": {
+      "mistakes": 52,
+      "quoting_the_examples": 5
+    },
+    "random": {
+      "mistakes": 51,
+      "quoting_the_examples": 6
+    }
+  },
+  "severity": {
+    "test": {
+      "offenses": 343,
+      "matched_by_text": 295,
+      "by_level": {
+        "1": {
+          "comments": 67,
+          "alone": 0.6417910447761194,
+          "examples": 0.8208955223880597
+        },
+        "2": {
+          "comments": 140,
+          "alone": 0.8,
+          "examples": 0.8928571428571429
+        },
+        "3": {
+          "comments": 87,
+          "alone": 0.9770114942528736,
+          "examples": 0.9885057471264368
+        }
+      },
+      "by_hate_speech": {
+        "0": {
+          "comments": 179,
+          "alone": 0.7597765363128491,
+          "examples": 0.888268156424581
+        },
+        "1": {
+          "comments": 116,
+          "alone": 0.9051724137931034,
+          "examples": 0.9310344827586207
+        }
+      }
+    },
+    "validation": {
+      "offenses": 353,
+      "matched_by_text": 297,
+      "by_level": {
+        "1": {
+          "comments": 131,
+          "alone": 0.5877862595419847,
+          "examples": 0.7862595419847328
+        },
+        "2": {
+          "comments": 125,
+          "alone": 0.712,
+          "examples": 0.864
+        },
+        "3": {
+          "comments": 40,
+          "alone": 0.7,
+          "examples": 0.825
+        }
+      },
+      "by_hate_speech": {
+        "0": {
+          "comments": 227,
+          "alone": 0.6651982378854625,
+          "examples": 0.8149779735682819
+        },
+        "1": {
+          "comments": 70,
+          "alone": 0.6285714285714286,
+          "examples": 0.8571428571428571
+        }
+      }
+    }
+  },
+  "gain_by_test_size_ci95": {
+    "200": [
+      0.03,
+      0.17
+    ],
+    "686": [
+      0.0641399416909621,
+      0.13994169096209913
+    ],
+    "20000": [
+      0.0951975,
+      0.1091
+    ]
+  },
+  "right_when_marked": {
+    "0.5": {
+      "alone": 0.9678571428571429,
+      "examples": 0.8547486033519552
+    },
+    "0.1": {
+      "alone": 0.7698863636363636,
+      "examples": 0.3953488372093023
+    }
+  },
+  "doubt": {
+    "offensive": {
+      "marked": 0.7376093294460642,
+      "doubt": 0.22157434402332363,
+      "passed": 0.04081632653061224
+    },
+    "not_offensive": {
+      "passed": 0.6938775510204082,
+      "doubt": 0.2653061224489796,
+      "marked": 0.04081632653061224
+    }
+  },
+  "irony_validation": {
+    "alone": {
+      "replies": 200,
+      "found": 0.8484848484848485,
+      "mistakes": 0.7014925373134329
+    },
+    "examples": {
+      "replies": 200,
+      "found": 0.6212121212121212,
+      "mistakes": 0.47761194029850745
+    }
+  }
+}

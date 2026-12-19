@@ -8,8 +8,8 @@ Atualizado em 19 de dezembro de 2026. As decisões, com data e motivo, estão em
 Avaliar que contexto ajuda mais um LLM a reconhecer ofensas em português brasileiro: exemplos
 já julgados ou a explicação de uma palavra nova. A comparação principal continua sendo o mesmo
 LLM com e sem RAG.
-Um estudo de ironia com o MultiPICo em português foi feito na validação e encerrado, porque
-trata de conversas gerais e não de ofensas.
+O estudo de ironia com o MultiPICo em português parou na validação, porque trata de conversas
+gerais e não de ofensas. O resultado dele entra como apoio à parte de sarcasmo.
 
 ## Pontos fixos
 
@@ -79,11 +79,13 @@ na entrada "Resultado do teste final".
 - A explicação da palavra nova levou a 100% das ofensas, contra 91% com exemplos e 87% sem nada.
   Em troca, a IA marcou 79 de 130 frases que só citavam a palavra.
 - Com uma pessoa decidindo a dúvida: 96% achadas, 4% de enganos, 24% dos comentários lidos.
-
+- Explicar também quando a palavra não ofende baixou os enganos de 77 para 60 em 130 frases. A meta
+  era a metade, então não funcionou pela regra escrita antes.
 - Li 50 erros do RAG. Nas ofensas perdidas, predomina a crítica dura ou acusação, sem xingamento
   (15 de 25). Nos enganos, mais da metade não tinha nada de ofensivo (14 de 25).
 
-A apresentação está em `apresentacao/apresentacao.pdf`, com os números do teste final.
+A apresentação está em `apresentacao/apresentacao.pdf`, com todos os resultados e uma tabela
+de perguntas e respostas na página 23.
 
 ## Etapas seguintes
 

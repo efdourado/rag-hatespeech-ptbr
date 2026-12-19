@@ -415,5 +415,17 @@ próprio — a lógica testável está toda nas funções de `data.py`,
 | `scripts/run_random_examples.py` | controle: exemplos sorteados no lugar dos parecidos |
 | `scripts/run_new_words.py`, `prompts/new_words_v1.json` | Experimento 3: palavra nova, explicação e usos inofensivos |
 | `scripts/analyze_final.py` | análise final: exemplos, busca, concordância, pessoa na dúvida e palavra nova |
+| `scripts/run_two_sides.py`, `scripts/analyze_two_sides.py`, `prompts/new_words_two_sides_v1.json` | Experimento 3b: explicação que diz também quando a palavra não ofende |
+| `scripts/analyze_extra.py` | contas depois do teste: gravidade, discurso de ódio, dúvida, margem e ironia |
 | `docs/apresentacao/`, `scripts/build_presentation.sh` | apresentação em HTML e o PDF gerado dela |
 | `api.py` | demonstração local com FastAPI |
+
+O `scripts/analyze_extra.py` usa a versão do HateBR com nível da ofensa e discurso de ódio, que
+não é versionada:
+
+```bash
+curl -L --fail \
+  "https://raw.githubusercontent.com/franciellevargas/HateBR/2d18c5b9410c2dfdd6d5394caa54d608857dae7c/dataset/HateBR.csv" \
+  -o data/raw/HateBR_hate_speech.csv
+python -m scripts.analyze_extra data/raw/HateBRXplain.csv
+```
