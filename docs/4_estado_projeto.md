@@ -80,10 +80,9 @@ na entrada "Resultado do teste final".
   Em troca, a IA marcou 79 de 130 frases que só citavam a palavra.
 - Com uma pessoa decidindo a dúvida: 96% achadas, 4% de enganos, 24% dos comentários lidos.
 
-A apresentação está em `apresentacao/apresentacao.pdf`, ainda com os números da validação.
+A apresentação está em `apresentacao/apresentacao.pdf`, com os números do teste final.
 
 ## Etapas seguintes
 
 1. Ler 50 erros sorteados do RAG.
-2. Trocar os números da apresentação.
-3. Escrever o texto.
+2. Escrever o texto.
