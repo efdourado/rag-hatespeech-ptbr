@@ -130,6 +130,14 @@ Esses comandos são simulações sem chave/custo. Embeddings semânticos locais,
 LLM local, OpenRouter, retomada e FastAPI estão documentados no
 [guia de execução](docs/14_execucao_openrouter_rag.md).
 
+## Apresentação
+
+A [apresentação em PDF](docs/apresentacao/apresentacao.pdf) é gerada de `apresentacao.html`:
+
+```bash
+scripts/build_presentation.sh
+```
+
 ## Cuidados
 
 - Não versionar o dataset bruto, comentários individuais ou credenciais.

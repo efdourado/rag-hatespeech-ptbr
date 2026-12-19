@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Ofensa escondida e RAG</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400&family=Inter:wght@400;600&display=swap">
+<style>
+/* Uma seção por página, 1280 x 720. A margem lateral é sempre 104px. */
+@page{size:1280px 720px;margin:0}
+:root{--bg:#1a0f1f;--up:#261730;--ink:#fff;--soft:#d3c6de;--rose:#ff8fa3;--dusk:#8f7aa8;--line:#4d3a5c}
+*{box-sizing:border-box;min-width:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;color:var(--ink);font:400 20px/1.5 Inter,system-ui,sans-serif}
+section{position:relative;width:1280px;height:720px;padding:68px 104px 76px;background:var(--bg);overflow:hidden;break-after:page;display:flex;flex-direction:column}
+section:last-of-type{break-after:auto}
+section:nth-of-type(even){background:var(--up)}
+h1,h2,h3,.big{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:300;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:76px;line-height:1.02}
+h2{font-size:46px;line-height:1.08;margin-bottom:16px}
+h3{font-size:26px;font-weight:400;line-height:1.2;margin-bottom:8px}
+p{margin:0;color:var(--soft);max-width:960px;text-wrap:pretty}
+b{font-weight:600;color:var(--ink)}
+.body{flex:1;display:grid;align-content:center;gap:34px}
+.c2{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.c3{display:grid;grid-template-columns:repeat(3,1fr);gap:56px}
+.c3 h3{min-height:2.4em;display:flex;align-items:end}
+footer{position:absolute;left:104px;right:104px;bottom:30px;display:flex;justify-content:space-between;gap:40px;font-size:14px;color:#b5a4c4}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:7px}
+.dots i{aspect-ratio:1;border-radius:50% 50% 50% 12%;border:1.5px solid #806a94}
+.dots.a .on{background:var(--dusk);border-color:var(--dusk)}
+.dots.b .on{background:var(--rose);border-color:var(--rose)}
+.head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+.head .big{font-size:72px;line-height:1}
+.bar{display:grid;grid-template-columns:1fr 74px;gap:4px 12px;align-items:center;margin-top:16px}
+.bar span{grid-column:1/-1;font-size:17px;line-height:1.35;color:var(--soft)}
+.bar div{background:var(--line);height:24px;border-radius:0 4px 4px 0}
+.bar i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--dusk)}
+.bar.hot i{background:var(--rose)}
+.bar .big{font-size:32px;line-height:1;text-align:right}
+.q{border-left:0;font-size:24px;line-height:1.35;color:var(--ink);margin:14px 0 0}
+table{width:100%;border-collapse:collapse}
+th{font-weight:600;font-size:16px;line-height:1.3;text-align:left;color:var(--soft);padding:8px 24px 8px 0;vertical-align:bottom}
+td{border-top:1px solid var(--line);padding:13px 24px 13px 0;font-size:19px;line-height:1.35;vertical-align:top}
+.num th:not(:first-child),.num td:not(:first-child){text-align:right;padding:15px 0 15px 24px;font-variant-numeric:tabular-nums}
+tr.best td{font-weight:600}tr.best td:first-child,.hit{color:var(--rose)}
+td.hit{font-weight:600}
+.card{border:1px solid var(--dusk);border-radius:6px;padding:20px 24px}
+ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:34px 72px}
+li{color:var(--soft);font-size:19px}li b{display:block;font-size:21px;margin-bottom:4px}
+svg text{font:400 16px Inter,system-ui,sans-serif;fill:var(--soft)}
+</style>
+</head>
+<body>
+
+<section>
+ <div class="body" style="grid-template-columns:1.35fr 1fr;gap:72px;align-items:center">
+  <div>
+   <h1>Ofensa escondida e RAG</h1>
+   <p style="font-size:25px;line-height:1.4;margin-top:26px">Dar contexto a uma IA ajuda a achar ofensas em comentários em português brasileiro, principalmente as que se escondem?</p>
+   <p style="margin-top:56px"><b>Eduardo Ferreira Dourado</b><br>Bacharelado em Ciência da Computação, IFB Campus Taguatinga<br>Orientador: Raimundo Cláudio da Silva Vasconcelos</p>
+  </div>
+  <div class="dots b" id="capa"></div>
+ </div>
+</section>
+
+<section>
+ <h2>Nem toda ofensa parece ofensa</h2>
+ <p>Xingamento qualquer pessoa percebe. O difícil é quando o ataque vem no tom ou em uma referência.</p>
+ <div class="body">
+  <div class="c2" style="align-items:start">
+   <div><h3>Aberta</h3><p>Dá para perceber na hora: xingamento, ameaça ou acusação direta.</p><p class="q">“Esse deputado é um idiota.”</p></div>
+   <div><h3>Escondida</h3><p>Só percebe quem pega o tom ou a referência: sarcasmo, apelido, indireta, meme.</p><p class="q">“Quando ela fala, dá saudade do silêncio.”</p></div>
+  </div>
+  <p style="max-width:none">A mesma IA leu cada comentário duas vezes: <b>sozinha</b> e <b>com contexto</b>, ao lado dos 5 comentários mais parecidos que especialistas já julgaram. Buscar esse contexto antes de responder é o que se chama <b>RAG</b>.</p>
+ </div>
+ <footer><span>Exemplos inventados.</span><span>2</span></footer>
+</section>
+
+<section>
+ <h2>Com contexto, a IA acha quase o dobro das ofensas escondidas</h2>
+ <div class="body"><div class="c2" style="gap:150px">
+  <div><div class="head"><h3>IA sozinha</h3><span class="big">39%</span></div><div class="dots a" id="d0"></div></div>
+  <div><div class="head"><h3>IA com contexto</h3><span class="big">70%</span></div><div class="dots b" id="d1"></div></div>
+ </div></div>
+ <footer><span>Cada balão é uma ofensa escondida da validação: a IA achou 27 de 70 sozinha e 49 de 70 com contexto.</span><span>3</span></footer>
+</section>
+
+<section>
+ <h2>O ganho é maior justo onde a ofensa se esconde</h2>
+ <p>O contexto ajuda nas duas, mas tem um custo: a IA também marca mais comentários normais por engano.</p>
+ <div class="body"><div class="c3" id="rows"></div></div>
+ <footer><span>Validação: 70 ofensas escondidas, 276 abertas e 353 comentários normais.</span><span>4</span></footer>
+</section>
+
+<section>
+ <h2>O ganho veio de ver exemplos, não da busca</h2>
+ <p>Para conferir de onde vem o ganho, troquei os 5 comentários parecidos por 5 sorteados. A IA achou 292 das 353 ofensas dos dois jeitos.</p>
+ <div class="body"><div class="c3" id="ctrl"></div></div>
+ <footer><span>Mesmos comentários, mesma IA. A diferença entre sorteados e parecidos está dentro da margem de erro nos três grupos.</span><span>5</span></footer>
+</section>
+
+<section>
+ <h2>Com 100 comentários, o resultado já está firme</h2>
+ <p>A faixa é a margem de erro, a mesma conta das pesquisas eleitorais. Ela fecha conforme o volume cresce.</p>
+ <div class="body"><svg id="vol" width="1072" height="400" viewBox="0 0 1072 400"></svg></div>
+ <footer><span>Todas as 353 ofensas da validação. Margem de 95%, sem contar a diferença entre publicações.</span><span>6</span></footer>
+</section>
+
+<section>
+ <h2>Na prática, vira um assistente para quem modera</h2>
+ <p>A IA responde sozinha e depois com contexto. Se ela muda de ideia, uma pessoa decide: foram 18 de cada 100 comentários.</p>
+ <div class="body"><table id="inbox"><thead><tr><th>Comentário</th><th>Sozinha</th><th>Com contexto</th><th>O que acontece</th></tr></thead><tbody></tbody></table></div>
+ <footer><span>Comentários inventados, respostas reais da IA.</span><span>7</span></footer>
+</section>
+
+<section>
+ <h2>Uma pessoa lê 4 horas em vez de 28</h2>
+ <p>Uma plataforma com 10 mil comentários por dia, 10% deles ofensivos, e 10 segundos para ler cada um.</p>
+ <div class="body"><table class="num"><thead><tr><th>Sistema</th><th>Ofensas achadas</th><th>Ofensas que passam</th><th>Normais marcados<br>por engano</th><th>Uma pessoa lê</th></tr></thead><tbody id="sim"></tbody></table>
+ <p style="max-width:none">Com a pessoa, o sistema acha <b>198 ofensas a mais</b> do que a IA sozinha, sem aumentar os enganos.</p></div>
+ <footer><span>Taxas da validação aplicadas ao volume. Supõe que a pessoa sempre acerta.</span><span>8</span></footer>
+</section>
+
+<section>
+ <h2>E se o meme nasceu hoje?</h2>
+ <p>Nenhuma IA conhece uma gíria de hoje. Mas ela entende português, então basta alguém escrever a explicação.</p>
+ <div class="body"><div class="c2" style="grid-template-columns:1fr 1.5fr">
+  <div class="card"><h3 style="font-size:38px">quelbo</h3><p>Gíria nova. Chamar alguém de quelbo é dizer que não presta para nada. É um insulto.</p></div>
+  <table id="word"><thead><tr><th>Comentário</th><th>Sem a<br>explicação</th><th>Com a<br>explicação</th></tr></thead><tbody></tbody></table>
+ </div></div>
+ <footer><span>Palavra e frases inventadas, respostas reais da IA.</span><span>9</span></footer>
+</section>
+
+<section>
+ <h2>A IA segue a explicação que recebe</h2>
+ <div class="body"><div class="c2">
+  <div><p>Em 82 comentários ofensivos, um xingamento conhecido deu lugar a uma palavra inventada.</p><p style="margin-top:18px">Uma linha de explicação bastou para a IA achar todos. Quando a explicação dizia que era elogio, ela errou junto. <b>Por isso o material precisa ser bem cuidado.</b></p></div>
+  <div id="swap"></div>
+ </div></div>
+ <footer><span>91 trocas em 82 comentários da validação. Em 10 frases que só citam a palavra, a IA com a explicação marcou 4 por engano.</span><span>10</span></footer>
+</section>
+
+<section>
+ <h2>O mesmo caminho serve para outras áreas</h2>
+ <p>A IA já entende a língua. O que falta é o contexto de cada lugar, e ele muda rápido.</p>
+ <div class="body"><table id="areas"><thead><tr><th>Área</th><th>O que passa despercebido</th><th>Contexto que a IA consulta</th><th>Quem decide</th></tr></thead><tbody></tbody></table></div>
+ <footer><span>Ideias para discussão. Só a primeira linha foi testada neste trabalho.</span><span>11</span></footer>
+</section>
+
+<section>
+ <h2>O que falta para estes números valerem</h2>
+ <div class="body"><ul>
+  <li><b>Leitura humana</b>A separação entre aberta e escondida ainda foi feita por uma IA. Vai ser trocada pela leitura de uma pessoa.</li>
+  <li><b>Teste final</b>Estes comentários ajudaram a escolher a configuração. O resultado que vale é o de outros 686, ainda fechado.</li>
+  <li><b>Alcance</b>São 6 publicações de políticos no Instagram e um único modelo, o Llama 3.1 8B. Outros assuntos podem variar mais.</li>
+  <li><b>Ofensa e ódio</b>Não são a mesma coisa: na base original, 727 das 3.500 ofensas foram classificadas como discurso de ódio.</li>
+ </ul></div>
+ <footer><span>Dados: HateBRXplain (Salles, Vargas e Benevenuto, 2025) e HateBR (Vargas et al., 2022).</span><span>12</span></footer>
+</section>
+
+<script>
+{
+const $=i=>document.getElementById(i),body=i=>$(i).querySelector('tbody');
+const dots=(i,n,k)=>$(i).innerHTML=Array.from({length:n},(_,j)=>`<i class="${k(j)?'on':''}"></i>`).join('');
+dots('capa',100,j=>[23,47,64,71].includes(j));dots('d0',70,j=>j<27);dots('d1',70,j=>j<49);
+const bar=(n,v,c='')=>`<div class="bar ${c}"><span>${n}</span><div><i style="width:${v}%"></i></div><span class="big" style="grid-column:auto">${v}%</span></div>`;
+const G=['Ofensas escondidas achadas','Ofensas abertas achadas','Normais marcados por engano'],A=[39,72,6],S=[64,88,20],R=[70,86,20];
+$('rows').innerHTML=G.map((g,i)=>`<div><h3>${g}</h3>${bar('IA sozinha',A[i])}${bar('IA com contexto',R[i],'hot')}</div>`).join('');
+$('ctrl').innerHTML=G.map((g,i)=>`<div><h3>${g}</h3>${bar('IA sozinha',A[i])}${bar('Com 5 sorteados',S[i])}${bar('Com os 5 mais parecidos',R[i],'hot')}</div>`).join('');
+$('swap').innerHTML=bar('IA sozinha',76)+bar('Com 5 comentários parecidos',96,'hot')+bar('Só com a explicação certa: é um insulto',100,'hot')+bar('Só com a explicação trocada: é um elogio',71);
+const M=[['Esse deputado é um idiota.',1,1,'Marcado sem ninguém ler'],['Quando ela fala, dá saudade do silêncio.',0,1,'Uma pessoa decide'],['Parabéns pelo trabalho, deputada! Continue firme.',0,0,'Passa sem ninguém ler'],['Lá vem o Pinóquio de terno 🤥',1,0,'Uma pessoa decide'],['Parabéns, deputado, continue assim e não sobra nem a merenda das crianças 👏👏',0,0,'Passou, e não devia: o elogio falso enganou as duas leituras']];
+const m=v=>`<td class="${v?'hit':''}">${v?'marca':'passa'}</td>`;
+body('inbox').innerHTML=M.map(([t,a,b,o])=>`<tr><td style="width:46%">“${t}”</td>${m(a)}${m(b)}<td style="width:27%;padding-right:0">${a!==b?`<b>${o}</b>`:o}</td></tr>`).join('');
+$('sim').innerHTML=[['IA sozinha','652','348','561','nada'],['IA com contexto','827','173','1.785','nada'],['IA com contexto e pessoa','850','150','535','1.496']].map((r,i)=>`<tr class="${i===2?'best':''}">${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+body('word').innerHTML=[['Lá vem o quelbo de novo.',0,1],['Só quelbo para votar numa coisa dessas.',0,1],['Esse prefeito é um quelbo.',1,1],['Comprei um quelbo na feira.',0,0]].map(([t,a,b])=>`<tr><td>“${t}”</td>${m(a)}${m(b)}</tr>`).join('');
+body('areas').innerHTML=[['Redes sociais','Ofensa escondida em comentário','Comentários já julgados e gírias novas','Quem modera'],['Atendimento ao cliente','Reclamação em tom de elogio','Mensagens que a equipe já triou','Quem atende'],['Escola','Apelido e indireta entre alunos','Casos que a orientação já tratou','Orientação da escola'],['Ouvidoria e RH','Assédio contado pela metade','Relatos que já foram apurados','Quem apura'],['Golpes por mensagem','Golpe antigo com história nova','Golpes que já foram confirmados','Quem analisa']].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+// margem de erro de 95%: p ± 1,96 · raiz(p(1-p)/n)
+const W=1072,H=400,L=56,Q=200,T=14,B=52,x=n=>L+(n-20)/333*(W-L-Q),y=p=>T+(1-p)/.65*(H-T-B),e=(p,n)=>1.96*Math.sqrt(p*(1-p)/n),c1=v=>Math.min(1,v);
+let s='';
+for(const g of[.4,.6,.8,1])s+=`<line x1="${L}" x2="${W-Q}" y1="${y(g)}" y2="${y(g)}" stroke="var(--line)"/><text x="${L-12}" y="${y(g)+6}" text-anchor="end">${g*100}%</text>`;
+for(const n of[20,50,100,150,200,250,300,353])s+=`<text x="${x(n)}" y="${H-28}" text-anchor="middle">${n}</text>`;
+s+=`<text x="${(L+W-Q)/2}" y="${H-3}" text-anchor="middle">comentários ofensivos lidos</text>`;
+const ns=Array.from({length:112},(_,i)=>i===111?353:20+i*3);
+for(const[t,p,c]of[['IA sozinha',230/353,'var(--dusk)'],['IA com contexto',292/353,'var(--rose)']]){
+ s+=`<path d="M${ns.map(n=>x(n)+','+y(c1(p+e(p,n)))).join('L')}L${[...ns].reverse().map(n=>x(n)+','+y(p-e(p,n))).join('L')}Z" fill="${c}" opacity=".3"/><line x1="${x(20)}" x2="${x(353)}" y1="${y(p)}" y2="${y(p)}" stroke="${c}" stroke-width="2"/><line x1="${x(100)}" x2="${x(100)}" y1="${y(p+e(p,100))}" y2="${y(p-e(p,100))}" stroke="${c}" stroke-width="8" stroke-linecap="round"/><text x="${W-Q+18}" y="${y(p)-4}" style="fill:#fff;font-size:18px;font-weight:600">${t}</text><text x="${W-Q+18}" y="${y(p)+18}">${Math.round(p*100)}% das ofensas</text>`}
+s+=`<text x="${x(100)+18}" y="${y(.47)}" style="fill:#fff;font-size:18px">Com 100: de 56% a 74% sozinha,</text><text x="${x(100)+18}" y="${y(.47)+24}" style="fill:#fff;font-size:18px">de 75% a 90% com contexto</text>`;
+$('vol').innerHTML=s;
+}
+</script>
+</body>
+</html>
