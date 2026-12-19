@@ -32,7 +32,7 @@ Convenção de status:
 | idem | idem | "Projetar uma abordagem baseada em RAG para recuperar exemplos anotados e justificativas do dataset HateBRXplain" | idem | Índice restrito ao `split == "train"` | Recuperação por cosseno sobre *embeddings* `multilingual-e5-base` + *rationales* como contexto | `scripts/run_llm_experiment.py` | F1 na validação por recuperador e por k | Cap. 5 do TCC | **Feito** |
 | idem | idem | "Avaliar o desempenho da abordagem proposta em comparação com configurações sem recuperação contextual" | Pergunta principal do protocolo | Validação e teste (avaliação única) | Llama 3.1 8B sem RAG vs. com RAG, mesmo modelo e mesmo prompt | `scripts/analyze_comparison.py` | F1 principal + precisão/revocação/macro-F1/matriz de confusão | Cap. 5 e 6 do TCC | **Feito** na validação |
 | idem | idem | "Analisar a contribuição das justificativas recuperadas para a explicabilidade das classificações" | Os *rationales* melhoram a classificação? | Validação e teste | Ablação: mesmos exemplos com e sem *rationales* | Modo `rag_no_rationales` | Diferença de F1 e leitura qualitativa das justificativas | Cap. 5/6 do TCC | Ablação **feita** na validação |
-| Sarcasmo mascara ódio e não é rótulo do dataset | idem (o PCC já trata sarcasmo como estrato, não como classe) | Implícito no objetivo geral | "melhora a classificação... especialmente em comentários sarcásticos" | Validação do HateBRXplain e MultiPICo em português | Análise qualitativa dos casos sarcásticos e experimento de ironia com e sem RAG | `scripts/run_irony_experiment.py` | F1 da classe irônica | Cap. 5/6 do TCC | **Feito** na validação |
+| Sarcasmo mascara ódio e não é rótulo do dataset | idem (o PCC já trata sarcasmo como estrato, não como classe) | Implícito no objetivo geral | "melhora a classificação... especialmente em comentários sarcásticos" | Validação do HateBRXplain e MultiPICo em português | Análise qualitativa dos casos sarcásticos; estudo de ironia encerrado na validação | `scripts/run_irony_experiment.py` | F1 da classe irônica | Cap. 5/6 do TCC | **Feito** na validação |
 
 ### Pontos de atenção específicos
 
@@ -85,7 +85,7 @@ O TCC amplia o PCC sem mudar o tema. O que entra:
 - **Metodologia:** atualização do Cap. 5 do PCC com o que foi de fato usado.
 - **Resultados:** as quatro perguntas da análise final (`15_plano_experimentos_finais.md`),
   uma subseção para cada.
-- **Ironia:** uma subseção curta, com uma tabela.
+- **Ironia:** um parágrafo com o resultado da validação e o motivo de ter saído do trabalho.
 - **Conclusão:** resposta à pergunta principal, limitações e trabalhos futuros.
 
 Variações de k e de recuperador ficam em uma única tabela. Detalhes de auditoria,

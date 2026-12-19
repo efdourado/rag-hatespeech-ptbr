@@ -408,7 +408,8 @@ próprio — a lógica testável está toda nas funções de `data.py`,
 | `retrieval.py`, `ranking.py` | embeddings, índice do treino, BM25 e fusão híbrida |
 | `llm.py`, `local_llm.py`, `openrouter.py` | prompt, saída estruturada e execução do LLM |
 | `experiments.py`, `scripts/run_llm_experiment.py` | Experimento 1, retomável |
-| `multipico.py`, `irony.py`, `scripts/run_irony_experiment.py` | Experimento 2, retomável |
+| `multipico.py`, `irony.py`, `scripts/run_irony_experiment.py` | Experimento 2 (ironia), encerrado na validação |
+| `hidden_offense.py`, `scripts/prepare_hidden_review.py` | planilha que separa ofensa aberta de ofensa escondida |
 | `analysis.py`, `scripts/analyze_comparison.py`, `scripts/analyze_irony.py` | diferenças pareadas e intervalos de confiança |
 | `scripts/prepare_sarcasm_review.py`, `scripts/consolidate_sarcasm_labels.py` | revisão cega e rótulos finais de sarcasmo |
 | `api.py` | demonstração local com FastAPI |

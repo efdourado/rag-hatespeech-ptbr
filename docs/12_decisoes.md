@@ -597,3 +597,27 @@ Validação do MultiPICo, 200 respostas (66 irônicas), com a postagem original:
   mais do que cobrir muitos fenômenos.
 - Nada muda nos testes: todas as condições planejadas são executadas e relatadas.
 - Registrado antes de qualquer resultado no teste.
+
+## 2026-12-18 — Estudo de ironia encerrado na validação
+
+- Decisão: cancelar o teste do Experimento 2 antes de qualquer predição. Os resultados
+  da validação continuam relatados.
+- Motivo: o MultiPICo tem ironia em conversas gerais, não em ofensas. O tema do PCC é a
+  ofensa, inclusive quando aparece escondida em sarcasmo. A escolha é de foco: na
+  validação o RAG não ajudou na ironia, e isso será dito no texto.
+- O teste de ofensividade segue como planejado. Nenhum resultado do teste foi visto.
+
+## 2026-12-18 — Ofensa aberta ou escondida
+
+- Decisão: separar as ofensas em só dois grupos, por leitura humana. **Aberta** é a que
+  qualquer pessoa percebe na hora: xingamento, ameaça ou acusação direta. **Escondida** é
+  a que só se percebe pelo tom ou por uma referência: sarcasmo, apelido, indireta, meme.
+  Com as duas no mesmo comentário, vale aberta.
+- Motivo: na ofensa escondida falta contexto, e contexto é o que o RAG acrescenta. Uma
+  lista de tipos foi descartada, porque eles se misturam e os grupos ficariam pequenos.
+- A planilha traz só comentários que a base já rotula como ofensivos, com o dono da
+  publicação. Não mostra votos nem respostas da IA.
+- Ensaio: 50 sorteados das 353 ofensas da validação, para ajustar o guia.
+- O nome do dono da publicação vem do `HateBR.csv` oficial, na mesma revisão do
+  HateBRXplain. Os 7.000 textos e rótulos coincidem por `id`.
+- Amostra: `outputs/tables/leitura_ofensas_ensaio_audit.json`.

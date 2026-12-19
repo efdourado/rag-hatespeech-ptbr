@@ -62,4 +62,5 @@ quando comparado ao mesmo LLM sem recuperação?
   5.608 itens a busca exata é imediata e cada prompt pode ser inspecionado.
 - Itens de sarcasmo `incerto` entram no F1 geral e são relatados à parte.
 - Critério de sucesso: ao menos 6 pontos de F1 sobre o mesmo LLM sem recuperação.
-- Ironia é avaliada em um segundo experimento, com o MultiPICo em português.
+- Um estudo de ironia com o MultiPICo em português foi encerrado na validação, por tratar
+  de conversas gerais e não de ofensas.

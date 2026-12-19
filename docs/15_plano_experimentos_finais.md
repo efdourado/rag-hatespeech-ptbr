@@ -29,7 +29,10 @@ voto dos vizinhos. Comparação principal: RAG − sem RAG.
 **Critério:** RAG é útil se ganhar ao menos 6 pontos de F1.
 Relatar também IC 95% por publicação, por item e sem a maior publicação.
 
-## Experimento 2 — Ironia (MultiPICo, português)
+## Experimento 2 — Ironia (MultiPICo, português), encerrado na validação
+
+O teste foi cancelado antes de qualquer predição: ironia em conversas gerais foge do tema
+(`12_decisoes.md`). O desenho original fica registrado abaixo.
 
 **Pergunta:** com casos irônicos suficientes, RAG e o contexto da conversa melhoram
 a detecção de ironia pelo mesmo LLM?
@@ -78,9 +81,8 @@ a análise responde a quatro perguntas úteis para quem faz moderação:
 4. **Onde o sistema ainda erra?** Leitura de uma amostra sorteada dos erros, agrupados
    em poucos tipos, com exemplos.
 
-As perguntas 1 e 2 e a parte numérica da 3 usam o teste inteiro. A ironia é um estudo
-complementar: uma tabela e um parágrafo de discussão, para mostrar até onde o resultado
-principal se estende. Outros fenômenos de linguagem ficam como trabalhos futuros.
+As perguntas 1 e 2 e a parte numérica da 3 usam o teste inteiro. O estudo de ironia entra
+como um parágrafo: foi feito na validação, o RAG não ajudou e o tema saiu do trabalho.
 
 ## Análise qualitativa
 

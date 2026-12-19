@@ -13,8 +13,8 @@ Comparar um LLM sem recuperação com uma abordagem RAG que recupera exemplos e
 discutindo à parte os comentários anotados como sarcásticos.
 
 Os *rationales* do HateBRXplain justificam ofensividade; eles não são rótulos de
-sarcasmo. O projeto mantém `offensive_label` como alvo. Um segundo experimento avalia
-ironia com o MultiPICo em português.
+sarcasmo. O projeto mantém `offensive_label` como alvo. Um estudo de ironia com o MultiPICo
+foi feito na validação e encerrado (`docs/12_decisoes.md`).
 
 ## Estrutura
 
@@ -61,6 +61,13 @@ Baixe a revisão fixada do HateBRXplain em `data/raw/`, sem versioná-la:
 curl -L --fail \
   "https://raw.githubusercontent.com/franciellevargas/HateBR/0ac05461f17c4d7b7655fbee0391ec325e61a83b/dataset/HateBRXplain.csv" \
   -o data/raw/HateBRXplain.csv
+```
+
+A planilha que separa ofensa aberta de ofensa escondida também usa o `HateBR.csv` da mesma revisão,
+em `dataset/HateBR.csv`:
+
+```bash
+python -m scripts.prepare_hidden_review data/raw/HateBRXplain.csv data/raw/HateBR.csv
 ```
 
 Então execute a auditoria:

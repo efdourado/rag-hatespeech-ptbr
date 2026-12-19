@@ -7,8 +7,8 @@ Atualizado em 18 de dezembro de 2026. As decisões, com data e motivo, estão em
 
 Avaliar se recuperar exemplos rotulados do treino (RAG) melhora a classificação de
 ofensividade em português brasileiro, em comparação com o mesmo LLM sem recuperação.
-Como os casos sarcásticos do HateBRXplain são poucos, um estudo complementar curto mede
-o mesmo efeito na detecção de ironia, com o MultiPICo em português.
+Um estudo de ironia com o MultiPICo em português foi feito na validação e encerrado, porque
+trata de conversas gerais e não de ofensas.
 
 ## Pontos fixos
 
@@ -52,5 +52,5 @@ não ajudou. Fonte: `outputs/tables/irony_validation_k.json`.
 
 ## Etapas seguintes
 
-Testes finais dos dois experimentos, análise de erros, tabelas e figuras, texto do
-TCC e apresentação.
+Teste final de ofensividade, leitura das ofensas que o detector de palavras perde, análise
+de erros, tabelas e figuras, texto do TCC e apresentação.
