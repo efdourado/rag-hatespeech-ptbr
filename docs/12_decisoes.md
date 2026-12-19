@@ -621,3 +621,45 @@ Validação do MultiPICo, 200 respostas (66 irônicas), com a postagem original:
 - O nome do dono da publicação vem do `HateBR.csv` oficial, na mesma revisão do
   HateBRXplain. Os 7.000 textos e rótulos coincidem por `id`.
 - Amostra: `outputs/tables/leitura_ofensas_ensaio_audit.json`.
+
+## 2026-12-18 — Exemplos sorteados e palavra nova
+
+Verificações exploratórias na validação, com o mesmo LLM e o mesmo prompt.
+
+**Exemplos sorteados.** Os 5 exemplos parecidos foram trocados por 5 sorteados do treino.
+
+| Condição | F1 ofensivo | Precisão | Revocação |
+|---|---|---|---|
+| LLM sem exemplos | 0,760 | 0,913 | 0,652 |
+| 5 exemplos sorteados | 0,818 | 0,809 | 0,827 |
+| 5 exemplos parecidos (RAG) | 0,817 | 0,807 | 0,827 |
+
+- O ganho vem de ver exemplos já julgados. A busca não mostrou vantagem: diferença de F1
+  com IC 95% por publicação de [−2,5; +6,8] pontos.
+- Nas ofensas escondidas a busca achou 70% e o sorteio 64%, diferença com IC 95% de
+  [−2,9; +14,3] pontos. A separação entre aberta e escondida ainda é provisória.
+- Decisão: rodar a mesma condição no teste, definida antes de abrir qualquer resultado.
+  Sem ela, o ganho do RAG seria atribuído à busca sem prova.
+
+```bash
+python -m scripts.run_random_examples data/raw/HateBRXplain.csv \
+  --local-model-dir "$LLM_HOME/models/Meta-Llama-3.1-8B-Instruct" \
+  --split test --confirm-final-test-run \
+  --run-dir outputs/experiments/llama31_test_random_v1
+```
+
+**Palavra nova.** Em 82 comentários ofensivos, um xingamento deu lugar a uma palavra
+inventada, em 91 trocas.
+
+| O que o LLM recebeu | Ofensas achadas |
+|---|---|
+| Nada | 76% |
+| 5 comentários parecidos | 96% |
+| Só a explicação certa, de que é insulto | 100% |
+| Só a explicação trocada, de que é elogio | 71% |
+
+- O LLM segue a explicação que recebe, certa ou errada.
+- A busca quase não acha a palavra nova: com 5 exemplos dela no material, trouxe algum em
+  20% dos casos. A explicação precisa entrar quando a palavra aparece no comentário.
+- Limite: em 10 frases que só citam a palavra, 4 foram marcadas por engano. Com "idiota",
+  que o LLM já conhece, foram 3.

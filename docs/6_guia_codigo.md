@@ -412,4 +412,6 @@ próprio — a lógica testável está toda nas funções de `data.py`,
 | `hidden_offense.py`, `scripts/prepare_hidden_review.py` | planilha que separa ofensa aberta de ofensa escondida |
 | `analysis.py`, `scripts/analyze_comparison.py`, `scripts/analyze_irony.py` | diferenças pareadas e intervalos de confiança |
 | `scripts/prepare_sarcasm_review.py`, `scripts/consolidate_sarcasm_labels.py` | revisão cega e rótulos finais de sarcasmo |
+| `scripts/run_random_examples.py` | controle: exemplos sorteados no lugar dos parecidos |
+| `docs/apresentacao/`, `scripts/build_presentation.sh` | apresentação em HTML e o PDF gerado dela |
 | `api.py` | demonstração local com FastAPI |

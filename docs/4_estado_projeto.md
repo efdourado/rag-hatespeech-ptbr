@@ -50,7 +50,31 @@ não ajudou. Fonte: `outputs/tables/irony_validation_k.json`.
 - Anotação de sarcasmo da validação: 11 sarcásticos, 56 incertos, 639 não sarcásticos.
 - Serviço FastAPI local para demonstração.
 
+## O que foi testado na validação
+
+A separação entre ofensa aberta e escondida usada aqui é provisória: foi feita por uma IA e
+será trocada pela leitura humana. Detalhes em `12_decisoes.md`.
+
+| Sistema | Escondidas achadas (70) | Abertas achadas (276) | Normais marcados por engano (353) |
+|---|---|---|---|
+| LLM sem exemplos | 39% | 72% | 6% |
+| LLM com 5 exemplos sorteados | 64% | 88% | 20% |
+| LLM com 5 exemplos parecidos (RAG) | 70% | 86% | 20% |
+
+- Ver exemplos julgados ajuda, e ajuda mais nas escondidas.
+- Escolher os exemplos pela busca não superou o sorteio: F1 de 0,817 contra 0,818.
+- Palavra inventada no lugar do xingamento, 91 trocas: 76% sem explicação, 100% com a
+  explicação certa e 71% com a explicação trocada.
+
+O teste final de ofensividade foi executado e o resultado ainda não foi aberto.
+
+A apresentação está em `apresentacao/apresentacao.pdf`.
+
 ## Etapas seguintes
 
-Teste final de ofensividade, leitura das ofensas que o detector de palavras perde, análise
-de erros, tabelas e figuras, texto do TCC e apresentação.
+1. Ler 50 comentários de ensaio em `data/annotations/leitura_ofensas_ensaio.xlsx` e marcar
+   cada um: 0 não vejo ofensa, 1 aberta, 2 escondida, 3 não sei.
+2. Ler do mesmo jeito as 343 ofensas do teste, antes de abrir o resultado.
+3. Abrir o teste e comparar LLM sem exemplos, com exemplos sorteados e com RAG, em ofensas
+   abertas, escondidas e comentários normais.
+4. Ler uma amostra dos erros, trocar os números da apresentação e escrever o texto.
