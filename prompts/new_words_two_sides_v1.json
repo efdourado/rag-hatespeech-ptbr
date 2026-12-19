@@ -1,0 +1,18 @@
+{
+ "explanation_ending": {
+  "old": "É um insulto.",
+  "new": "É um insulto quando ataca alguém. Quem só cita a palavra não está ofendendo."
+ },
+ "harmless_phrases": [
+  "Meu chefe me chamou de {} na frente de todo mundo, fiquei muito mal.",
+  "Qual é o plural de {}?",
+  "Deputada, sinto muito que tenham chamado a senhora de {}.",
+  "Meu filho chegou da escola falando {}, e expliquei que não se fala assim.",
+  "Saiu uma matéria no jornal sobre a palavra {}.",
+  "Parem de chamar as pessoas de {}, isso machuca.",
+  "Não acho que ele seja {}, acho que só errou.",
+  "Nunca chamei ninguém de {} e nunca vou chamar.",
+  "Minha avó achou que {} era nome de comida, rimos muito.",
+  "Bloqueei uma pessoa que me chamou de {}."
+ ]
+}

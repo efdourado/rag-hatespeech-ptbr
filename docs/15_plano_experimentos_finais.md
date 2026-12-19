@@ -106,6 +106,28 @@ a um fato. O trabalho não julga se a acusação é verdadeira, só se o coment�
 quem anotou. Por isso relato também em separado as 47 trocas dessas três palavras e as 80 das
 outras dez.
 
+## Experimento 3b — Explicação com os dois lados
+
+Decidido **depois** de abrir o teste. No Experimento 3, a explicação achou todas as ofensas, mas
+a IA marcou 79 de 130 frases que só citavam a palavra.
+
+**Pergunta:** dizer também quando a palavra não ofende reduz os enganos sem perder ofensas?
+
+**O que muda:** só o final da explicação. "É um insulto." passa a ser "É um insulto quando ataca
+alguém. Quem só cita a palavra não está ofendendo."
+
+**O que a IA lê:** as mesmas 127 trocas do Experimento 3 e 10 frases inofensivas novas, que não
+foram usadas antes, repetidas com as 13 palavras. Cada frase é lida sem explicação, com a
+explicação antiga, com a nova e com o xingamento original. Material fechado em
+`prompts/new_words_two_sides_v1.json`.
+
+**Regra, escrita antes de rodar:** funciona se os enganos caírem pelo menos pela metade, em
+relação à explicação antiga nas mesmas frases, e se as ofensas achadas não caírem mais de 6
+pontos. Se não funcionar, vira limite. Não há segunda tentativa com outro texto.
+
+**Limite:** as ofensas já tinham sido lidas com a explicação antiga, e as frases são poucas e
+inventadas. O resultado é mais fraco do que o dos experimentos planejados antes.
+
 ## Análise final
 
 Sobre o teste inteiro, com a IA sozinha, 5 sorteados e 5 parecidos:
