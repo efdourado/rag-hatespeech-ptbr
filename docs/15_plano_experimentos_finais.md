@@ -1,7 +1,28 @@
-# Plano dos experimentos finais — 18 de dezembro de 2026
+# Plano dos experimentos finais
 
-Escrito antes de qualquer resultado das etapas marcadas como futuras. Mudanças
-posteriores devem ser registradas em `12_decisoes.md`, com data e motivo.
+Versão de 19 de dezembro de 2026. O Experimento 1 e o critério de 6 pontos são de 18 de
+dezembro e não mudaram. As mudanças e os motivos estão em `12_decisoes.md`.
+
+**O que já foi visto:** tudo da validação. **O que não foi visto:** nenhum resultado do
+teste. Na partição de teste, contei apenas em quantos comentários cada xingamento aparece,
+para escolher as palavras do Experimento 3.
+
+## Posição e pergunta
+
+**Posição:** dar o contexto certo na hora ajuda a IA a reconhecer ofensas em português, sem
+precisar treiná-la de novo.
+
+**Pergunta:** que contexto ajuda mais, exemplos já julgados ou a explicação da palavra?
+
+| Tópico | O que entra | De onde vem |
+|---|---|---|
+| 1. Problema | por que é difícil, por que em português, o que já foi feito | revisão da literatura |
+| 2. Exemplos | IA sozinha, 5 sorteados e 5 parecidos | Experimento 1 |
+| 3. Explicação | palavra nova com e sem explicação | Experimento 3 |
+| 4. Uso prático | uma pessoa decide os casos de dúvida | Experimento 1, sem rodar a IA de novo |
+| 5. Limites e futuro | até onde os resultados valem e o que eles abrem | todos |
+
+Uma ideia nova só entra se couber em um destes tópicos. Fora deles, vai para trabalhos futuros.
 
 ## Experimento 1 — Ofensividade (HateBRXplain), principal
 
@@ -28,6 +49,92 @@ voto dos vizinhos. Comparação principal: RAG − sem RAG.
 
 **Critério:** RAG é útil se ganhar ao menos 6 pontos de F1.
 Relatar também IC 95% por publicação, por item e sem a maior publicação.
+
+**Condição acrescentada antes de abrir o teste:** 5 exemplos sorteados do treino, para saber
+se o ganho vem da busca ou de ver exemplos.
+
+## Experimento 3 — Palavra nova
+
+**Pergunta:** quando a IA não conhece uma palavra, uma linha de explicação basta? Ela ajuda
+mais do que exemplos?
+
+**Comentários:** as ofensas do teste que têm um dos xingamentos abaixo. O xingamento dá
+lugar a uma palavra inventada, no mesmo gênero e número. Nenhum comentário é escolhido à mão.
+
+| Xingamentos | Trocas no teste |
+|---|---|
+| Os 6 do piloto: bandido, canalha, lixo, ladrão, ridículo, traíra | 51 |
+| 7 que não entraram no piloto: vagabundo, corrupto, hipócrita, nojento, idiota, imbecil, mentiroso | 76 |
+
+São 127 trocas em 109 comentários de 4 publicações. Com esse tamanho, uma vantagem pequena sobre
+os exemplos pode não ficar clara.
+
+**O que a IA recebe:**
+
+1. nada;
+2. 5 exemplos parecidos, sem a palavra nova;
+3. só a explicação;
+4. a explicação e 4 exemplos parecidos.
+
+O TF-IDF com regressão logística, treinado sem a palavra, lê os mesmos comentários. Modelo,
+prompt e k são os do Experimento 1.
+
+**O sistema procura a explicação sozinho.** As 13 explicações ficam juntas em um glossário, e
+a ficha entra quando a palavra aparece no comentário, em qualquer gênero ou número. Relato em
+quantos casos a ficha certa foi achada, por palavra e pela busca por significado.
+
+**Usos inofensivos:** 10 frases que só citam a palavra, como "o que quer dizer quelbo?",
+repetidas com as 13 palavras. Cada uma é lida sem explicação, com explicação e com o
+xingamento original, que a IA já conhece.
+
+**Antes de rodar:** eu reviso as palavras inventadas, as explicações e as frases. Depois
+disso, a lista não muda.
+
+**Critérios:**
+
+- A explicação **funciona** se achar ao menos 6 pontos a mais de ofensas do que a IA sozinha.
+- Ela **ganha dos exemplos** só se o IC 95% da diferença ficar todo acima de zero. Se não
+  ficar, é empate.
+- Nos usos inofensivos, comparo os enganos com os que a IA já comete no xingamento original.
+
+IC 95% por reamostragem de comentários, porque um comentário pode ter mais de uma troca.
+Relato o total, os 6 xingamentos do piloto e os 7 novos em separado.
+
+## Análise final
+
+Sobre o teste inteiro, com a IA sozinha, 5 sorteados e 5 parecidos:
+
+1. **Exemplos ajudam?** F1 ofensivo e critério de 6 pontos. No texto e na apresentação, uso
+   também ofensas achadas (revocação) e enganos (normais marcados como ofensa).
+2. **A busca faz diferença?** Parecidos − sorteados, com IC 95%. Sem diferença clara, digo
+   que o ganho vem de ver exemplos.
+3. **Os *rationales* ajudam?** RAG com e sem *rationales*.
+4. **A IA erra mais onde as pessoas discordam?** Ofensas achadas quando os 3 anotadores do
+   HateBR concordam e quando só 2 marcaram ofensa.
+5. **Dá para usar com uma pessoa?** Quando o RAG e o TF-IDF discordam, uma pessoa decide.
+   Relato ofensas achadas, enganos e quanto ela lê. A conta supõe que a pessoa acerta, então
+   a comparação justa é com ler a mesma quantidade ao acaso. Mostro também o voto da maioria
+   entre IA sozinha, RAG e TF-IDF.
+6. **Onde o sistema ainda erra?** Leio 50 erros do RAG sorteados, 25 ofensas perdidas e 25
+   enganos, e agrupo em poucos tipos.
+
+A regra da pergunta 5 foi escolhida na validação, depois de comparar algumas. Só o teste diz
+se ela se mantém.
+
+## Ordem
+
+1. Revisar a lista do Experimento 3 e rodar.
+2. Abrir todos os resultados do teste de uma vez.
+3. Ler os erros.
+4. Trocar os números da apresentação e escrever o texto.
+
+Resultado contrário à posição também é relatado. Se a explicação não ganhar dos exemplos, a
+conclusão muda.
+
+## Análise qualitativa
+
+Os 11 casos sarcásticos da validação do HateBRXplain serão discutidos como exemplos,
+sem inferência estatística.
 
 ## Experimento 2 — Ironia (MultiPICo, português), encerrado na validação
 
@@ -68,23 +175,4 @@ postagens. Mesmo critério de 6 pontos.
   e predições do teste não orientaram escolhas. Oito pares sorteados do conjunto
   foram lidos na inspeção inicial e podem incluir itens do teste.
 
-## Análise final
-
-Fixada antes dos testes. O foco do trabalho é a ofensividade em português brasileiro;
-a análise responde a quatro perguntas úteis para quem faz moderação:
-
-1. **RAG ajuda?** Diferença de F1 ofensivo entre RAG e o mesmo LLM sem recuperação.
-2. **O que muda na prática?** A cada 100 comentários ofensivos, quantos deixam de ser
-   perdidos; a cada 100 não ofensivos, quantos alarmes falsos aparecem.
-3. **Os *rationales* ajudam?** RAG com e sem *rationales*, e leitura de uma amostra
-   das justificativas geradas.
-4. **Onde o sistema ainda erra?** Leitura de uma amostra sorteada dos erros, agrupados
-   em poucos tipos, com exemplos.
-
-As perguntas 1 e 2 e a parte numérica da 3 usam o teste inteiro. O estudo de ironia entra
-como um parágrafo: foi feito na validação, o RAG não ajudou e o tema saiu do trabalho.
-
-## Análise qualitativa
-
-Os 11 casos sarcásticos da validação do HateBRXplain serão discutidos como exemplos,
-sem inferência estatística.
+**No texto:** um parágrafo. Foi feito na validação, o RAG não ajudou e o tema saiu.

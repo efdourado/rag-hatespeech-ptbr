@@ -663,3 +663,36 @@ inventada, em 91 trocas.
   20% dos casos. A explicação precisa entrar quando a palavra aparece no comentário.
 - Limite: em 10 frases que só citam a palavra, 4 foram marcadas por engano. Com "idiota",
   que o LLM já conhece, foram 3.
+
+## 2026-12-19 — Sai a divisão aberta ou escondida, entra exemplos ou explicação
+
+- Li as 50 ofensas do ensaio: 25 sem ofensa visível, 23 abertas e só 2 escondidas.
+- A separação provisória, feita por uma IA, não se sustentou: das 9 que ela chamou de
+  escondidas nesse ensaio, só 1 coincidiu com a minha leitura. Os números por ofensa aberta e
+  escondida registrados acima não entram no trabalho.
+- Decisão: abandonar essa divisão. Com tão poucas escondidas, o teste não teria casos
+  suficientes, e não há motivo para ler as 343 ofensas dele.
+- Achado: a dificuldade está na fronteira entre crítica e ofensa. Foi uma leitura só, e eu já
+  sabia que a base marcava todas como ofensivas. Vale como indício.
+- No lugar entra o que já existe na base: ofensas em que os 3 anotadores do HateBR concordam
+  e ofensas em que só 2 marcaram.
+- A pergunta do trabalho passa a ser que contexto ajuda mais, exemplos já julgados ou a
+  explicação da palavra. O desenho está em `15_plano_experimentos_finais.md`.
+- Nenhum resultado do teste foi aberto.
+
+## 2026-12-19 — Uma pessoa decide a dúvida
+
+Na validação, o RAG e o TF-IDF erram em comentários diferentes. Comparei formas de juntar os dois:
+
+| Regra | Ofensas achadas | Enganos | Uma pessoa lê |
+|---|---|---|---|
+| RAG | 82,7% | 19,8% | nada |
+| Voto da maioria: LLM sozinho, RAG e TF-IDF | 78,2% | 9,6% | nada |
+| Pessoa decide quando LLM sozinho e RAG discordam | 85,0% | 5,9% | 18,1% |
+| Pessoa decide quando RAG e TF-IDF discordam | 95,5% | 5,4% | 32,0% |
+| Pessoa decide quando algum dos três discorda | 96,6% | 2,0% | 41,4% |
+
+- Decisão: usar RAG contra TF-IDF. Acha quase o mesmo que a última regra, com menos leitura.
+- A conta supõe que a pessoa sempre acerta. Ler 32% ao acaso acharia 88% das ofensas, com
+  13,5% de enganos.
+- A regra foi escolhida na validação, então só o teste diz se ela se mantém.

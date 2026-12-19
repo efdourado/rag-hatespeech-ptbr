@@ -83,7 +83,7 @@ sua vez decorre do objetivo específico 2 do PCC.
 O TCC amplia o PCC sem mudar o tema. O que entra:
 
 - **Metodologia:** atualização do Cap. 5 do PCC com o que foi de fato usado.
-- **Resultados:** as quatro perguntas da análise final (`15_plano_experimentos_finais.md`),
+- **Resultados:** as perguntas da análise final (`15_plano_experimentos_finais.md`),
   uma subseção para cada.
 - **Ironia:** um parágrafo com o resultado da validação e o motivo de ter saído do trabalho.
 - **Conclusão:** resposta à pergunta principal, limitações e trabalhos futuros.

@@ -1,12 +1,13 @@
 # Estado do projeto
 
-Atualizado em 18 de dezembro de 2026. As decisões, com data e motivo, estão em
+Atualizado em 19 de dezembro de 2026. As decisões, com data e motivo, estão em
 `12_decisoes.md`; o desenho dos experimentos, em `15_plano_experimentos_finais.md`.
 
 ## Objetivo e pergunta
 
-Avaliar se recuperar exemplos rotulados do treino (RAG) melhora a classificação de
-ofensividade em português brasileiro, em comparação com o mesmo LLM sem recuperação.
+Avaliar que contexto ajuda mais um LLM a reconhecer ofensas em português brasileiro: exemplos
+já julgados ou a explicação de uma palavra nova. A comparação principal continua sendo o mesmo
+LLM com e sem RAG.
 Um estudo de ironia com o MultiPICo em português foi feito na validação e encerrado, porque
 trata de conversas gerais e não de ofensas.
 
@@ -52,29 +53,30 @@ não ajudou. Fonte: `outputs/tables/irony_validation_k.json`.
 
 ## O que foi testado na validação
 
-A separação entre ofensa aberta e escondida usada aqui é provisória: foi feita por uma IA e
-será trocada pela leitura humana. Detalhes em `12_decisoes.md`.
+| Sistema | Ofensas achadas (353) | 3 anotadores concordam (203) | Só 2 marcaram (150) | Enganos (353) |
+|---|---|---|---|---|
+| LLM sem exemplos | 65% | 74% | 53% | 6% |
+| LLM com 5 exemplos sorteados | 83% | 87% | 77% | 20% |
+| LLM com 5 exemplos parecidos (RAG) | 83% | 86% | 79% | 20% |
 
-| Sistema | Escondidas achadas (70) | Abertas achadas (276) | Normais marcados por engano (353) |
-|---|---|---|---|
-| LLM sem exemplos | 39% | 72% | 6% |
-| LLM com 5 exemplos sorteados | 64% | 88% | 20% |
-| LLM com 5 exemplos parecidos (RAG) | 70% | 86% | 20% |
+Engano é um comentário normal marcado como ofensa.
 
-- Ver exemplos julgados ajuda, e ajuda mais nas escondidas.
+- Ver exemplos julgados ajuda, e ajuda mais onde as pessoas discordam.
 - Escolher os exemplos pela busca não superou o sorteio: F1 de 0,817 contra 0,818.
-- Palavra inventada no lugar do xingamento, 91 trocas: 76% sem explicação, 100% com a
-  explicação certa e 71% com a explicação trocada.
+- Palavra inventada no lugar do xingamento, 91 trocas: 76% sem explicação, 96% com 5 exemplos,
+  100% com a explicação certa e 71% com a explicação trocada.
+- Com uma pessoa decidindo quando RAG e TF-IDF discordam: 95% achadas, 5% de enganos e 32%
+  dos comentários lidos. A conta supõe que ela sempre acerta.
 
-O teste final de ofensividade foi executado e o resultado ainda não foi aberto.
+O teste final de ofensividade foi executado, com exemplos parecidos e sorteados, e o resultado
+ainda não foi aberto.
 
 A apresentação está em `apresentacao/apresentacao.pdf`.
 
 ## Etapas seguintes
 
-1. Ler 50 comentários de ensaio em `data/annotations/leitura_ofensas_ensaio.xlsx` e marcar
-   cada um: 0 não vejo ofensa, 1 aberta, 2 escondida, 3 não sei.
-2. Ler do mesmo jeito as 343 ofensas do teste, antes de abrir o resultado.
-3. Abrir o teste e comparar LLM sem exemplos, com exemplos sorteados e com RAG, em ofensas
-   abertas, escondidas e comentários normais.
-4. Ler uma amostra dos erros, trocar os números da apresentação e escrever o texto.
+1. Revisar as palavras inventadas, as explicações e as frases inofensivas, e rodar o
+   Experimento 3.
+2. Abrir todos os resultados do teste de uma vez.
+3. Ler 50 erros sorteados.
+4. Trocar os números da apresentação e escrever o texto.
