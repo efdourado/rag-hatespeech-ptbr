@@ -713,3 +713,47 @@ python -m scripts.run_new_words data/raw/HateBRXplain.csv \
   --split test --confirm-final-test-run \
   --run-dir outputs/experiments/llama31_test_new_words_v1
 ```
+
+## 2026-12-19 — Resultado do teste final
+
+Todos os resultados foram abertos de uma vez, com a conta registrada antes, e o método não muda
+mais. Depois de abrir, acrescentei à conta só o TF-IDF lendo os comentários com palavra nova,
+que estava no plano e tinha ficado de fora. Fonte: `outputs/tables/test_final.json`.
+
+**Exemplos**, 686 comentários, 343 ofensivos, 12 publicações:
+
+| Sistema | Ofensas achadas | Enganos | F1 ofensivo |
+|---|---|---|---|
+| LLM sem exemplos | 79,0% (271) | 2,6% (9) | 0,870 |
+| 5 exemplos sorteados | 89,8% (308) | 14,9% (51) | 0,877 |
+| 5 exemplos parecidos (RAG) | 89,2% (306) | 15,2% (52) | 0,873 |
+| RAG sem *rationales* | 89,2% (306) | 15,5% (53) | 0,872 |
+| TF-IDF | 80,5% (276) | 19,5% (67) | 0,805 |
+| Voto da maioria | 88,3% (303) | 5,8% (20) | 0,910 |
+| Pessoa decide a dúvida, lendo 24,3% | 95,9% (329) | 4,1% (14) | 0,959 |
+
+- **O critério de 6 pontos não foi atingido.** O RAG ganhou 0,3 ponto de F1, com IC 95% por
+  comentário de [−2,5; +3,1]. Ele acha mais ofensas e, em troca, engana-se mais.
+- A busca não superou o sorteio (−0,5 ponto, [−2,8; +2,0]) e os *rationales* não mudaram o
+  resultado (+0,1 ponto, [−1,7; +1,9]).
+- Onde só 2 dos 3 anotadores marcaram ofensa, 32 comentários: 47% sem exemplos e 75% com RAG.
+  Onde os 3 marcaram, 311 comentários: 82% e 91%.
+- A regra da pessoa se manteve. Ler a mesma quantidade ao acaso acharia 91,8%, com 11,5% de
+  enganos.
+
+**Palavra nova**, 127 trocas em 109 comentários:
+
+| O que a IA recebeu | Total | Acusação de crime (47) | Outros xingamentos (80) |
+|---|---|---|---|
+| Nada | 86,6% | 78,7% | 91,2% |
+| 5 exemplos parecidos | 90,6% | 85,1% | 93,8% |
+| Só a explicação | 100% | 100% | 100% |
+| Explicação e 4 exemplos | 97,6% | 93,6% | 100% |
+| TF-IDF treinado sem a palavra | 68,5% | 72,3% | 66,2% |
+
+- A explicação funcionou (+13,4 pontos, [7,8; 19,7]) e ganhou dos exemplos (+9,4 pontos,
+  [4,4; 15,4]), pelos critérios do plano. Vale também só para as 7 palavras fora do piloto.
+- O glossário achou a ficha certa em 127 de 127 trocas pela palavra e em 119 pelo significado.
+- **Custo:** nos 130 usos inofensivos, a IA marcou 25 sem explicação, 79 com explicação e 18
+  quando a frase trazia o xingamento original. Ela aprende que a palavra é insulto, mas nem
+  sempre percebe quando alguém só a cita.

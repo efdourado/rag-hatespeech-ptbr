@@ -1,0 +1,729 @@
+{
+  "split": "test",
+  "comments": 686,
+  "offensive": 343,
+  "link_posts": 12,
+  "predictions_sha256": {
+    "llama31_test_final_v1": "64fd85aadf0738e1767c020d60e661ef798585d84f2d70c3fbe9e41654b476e7",
+    "llama31_test_random_v1": "0b4d07c75bde2ff30204991ab56803ddd7716d3aaf25a77840af7677a14c5b3f",
+    "llama31_test_new_words_v1": "8e6941cc458b7e52c6edbe1c28aa508ed9bf499ad5bfd99b431e894592437b07"
+  },
+  "systems": {
+    "baseline": {
+      "found": 0.7900874635568513,
+      "mistakes": 0.026239067055393587,
+      "precision": 0.9678571428571429,
+      "f1": 0.869983948635634
+    },
+    "rag": {
+      "found": 0.892128279883382,
+      "mistakes": 0.15160349854227406,
+      "precision": 0.8547486033519553,
+      "f1": 0.8730385164051355
+    },
+    "rag_no_rationales": {
+      "found": 0.892128279883382,
+      "mistakes": 0.15451895043731778,
+      "precision": 0.8523676880222841,
+      "f1": 0.8717948717948718
+    },
+    "random_examples": {
+      "found": 0.8979591836734694,
+      "mistakes": 0.14868804664723032,
+      "precision": 0.8579387186629527,
+      "f1": 0.8774928774928775
+    },
+    "tfidf": {
+      "found": 0.8046647230320699,
+      "mistakes": 0.19533527696793002,
+      "precision": 0.8046647230320699,
+      "f1": 0.8046647230320699
+    },
+    "majority": {
+      "found": 0.8833819241982507,
+      "mistakes": 0.05830903790087463,
+      "precision": 0.9380804953560371,
+      "f1": 0.9099099099099099
+    }
+  },
+  "comparisons": {
+    "rag - baseline": {
+      "n_samples": 686,
+      "n_link_posts": 12,
+      "f1_reference": 0.869983948635634,
+      "f1_reference_ci95": [
+        0.68,
+        0.8885135135135135
+      ],
+      "f1_candidate": 0.8730385164051355,
+      "f1_candidate_ci95": [
+        0.5625,
+        0.9141856893242014
+      ],
+      "f1_difference": 0.003054567769501526,
+      "f1_difference_ci95": [
+        -0.20572068230277188,
+        0.03136958352518287
+      ],
+      "f1_difference_item_level_ci95": [
+        -0.02544655875236713,
+        0.03149968854295852
+      ],
+      "per_link_post": [
+        {
+          "n_samples": 315,
+          "f1_difference": 0.0406299429200192
+        },
+        {
+          "n_samples": 152,
+          "f1_difference": -0.09765940274414853
+        },
+        {
+          "n_samples": 40,
+          "f1_difference": 0.0
+        },
+        {
+          "n_samples": 29,
+          "f1_difference": 0.06513409961685823
+        },
+        {
+          "n_samples": 29,
+          "f1_difference": 0.0
+        },
+        {
+          "n_samples": 23,
+          "f1_difference": -0.025974025974025983
+        },
+        {
+          "n_samples": 20,
+          "f1_difference": -0.125
+        },
+        {
+          "n_samples": 20,
+          "f1_difference": 0.0
+        },
+        {
+          "n_samples": 18,
+          "f1_difference": -0.031746031746031744
+        },
+        {
+          "n_samples": 16,
+          "f1_difference": 0.0
+        },
+        {
+          "n_samples": 15,
+          "f1_difference": 0.0
+        },
+        {
+          "n_samples": 9,
+          "f1_difference": 0.0
+        }
+      ],
+      "resamples": 10000,
+      "seed": 42,
+      "correct_only_reference": 49,
+      "correct_only_candidate": 41,
+      "mcnemar_exact_p": 0.46079247271897156
+    },
+    "random_examples - baseline": {
+      "n_samples": 686,
+      "n_link_posts": 12,
+      "f1_reference": 0.869983948635634,
+      "f1_reference_ci95": [
+        0.68,
+        0.8885135135135135
+      ],
+      "f1_candidate": 0.8774928774928775,
+      "f1_candidate_ci95": [
+        0.5373134328358209,
+        0.9232564901799267
+      ],
+      "f1_difference": 0.007508928857243524,
+      "f1_difference_ci95": [
+        -0.23988570567037715,
+        0.041118466894159184
+      ],
+      "f1_difference_item_level_ci95": [
+        -0.021036153561263742,
+        0.03590958168326497
+      ],
+      "per_link_post": [
+        {
+          "n_samples": 315,
+          "f1_difference": 0.05021810250817882
+        },
+        {
+          "n_samples": 152,
+          "f1_difference": -0.16801437556154541
+        },
+        {
+          "n_samples": 40,
+          "f1_difference": 0.0
+        },
+        {
+          "n_samples": 29,
+          "f1_difference": 0.05982905982905984
+        },
+        {
+          "n_samples": 29,
+          "f1_difference": 0.0
+        },
+        {
+          "n_samples": 23,
+          "f1_difference": 0.09523809523809523
+        },
+        {
+          "n_samples": 20,
+          "f1_difference": -0.125
+        },
+        {
+          "n_samples": 20,
+          "f1_difference": 0.0
+        },
+        {
+          "n_samples": 18,
+          "f1_difference": 0.02020202020202022
+        },
+        {
+          "n_samples": 16,
+          "f1_difference": 0.0
+        },
+        {
+          "n_samples": 15,
+          "f1_difference": 0.0
+        },
+        {
+          "n_samples": 9,
+          "f1_difference": 0.0
+        }
+      ],
+      "resamples": 10000,
+      "seed": 42,
+      "correct_only_reference": 47,
+      "correct_only_candidate": 42,
+      "mcnemar_exact_p": 0.6718086491746104
+    },
+    "rag - random_examples": {
+      "n_samples": 686,
+      "n_link_posts": 12,
+      "f1_reference": 0.8774928774928775,
+      "f1_reference_ci95": [
+        0.5373134328358209,
+        0.9232564901799267
+      ],
+      "f1_candidate": 0.8730385164051355,
+      "f1_candidate_ci95": [
+        0.5625,
+        0.9141856893242014
+      ],
+      "f1_difference": -0.004454361087741998,
+      "f1_difference_ci95": [
+        -0.027748699290289905,
+        0.05975653169318461
+      ],
+      "f1_difference_item_level_ci95": [
+        -0.028121831354633996,
+        0.019846468767006846
+      ],
+      "per_link_post": [
+        {
+          "n_samples": 315,
+          "f1_difference": -0.009588159588159617
+        },
+        {
+          "n_samples": 152,
+          "f1_difference": 0.07035497281739689
+        },
+        {
+          "n_samples": 40,
+          "f1_difference": 0.0
+        },
+        {
+          "n_samples": 29,
+          "f1_difference": 0.0053050397877983935
+        },
+        {
+          "n_samples": 29,
+          "f1_difference": 0.0
+        },
+        {
+          "n_samples": 23,
+          "f1_difference": -0.12121212121212122
+        },
+        {
+          "n_samples": 20,
+          "f1_difference": 0.0
+        },
+        {
+          "n_samples": 20,
+          "f1_difference": 0.0
+        },
+        {
+          "n_samples": 18,
+          "f1_difference": -0.051948051948051965
+        },
+        {
+          "n_samples": 16,
+          "f1_difference": 0.0
+        },
+        {
+          "n_samples": 15,
+          "f1_difference": 0.0
+        },
+        {
+          "n_samples": 9,
+          "f1_difference": 0.0
+        }
+      ],
+      "resamples": 10000,
+      "seed": 42,
+      "correct_only_reference": 39,
+      "correct_only_candidate": 36,
+      "mcnemar_exact_p": 0.8175538505509841
+    },
+    "rag - rag_no_rationales": {
+      "n_samples": 686,
+      "n_link_posts": 12,
+      "f1_reference": 0.8717948717948718,
+      "f1_reference_ci95": [
+        0.5625,
+        0.9163916842503923
+      ],
+      "f1_candidate": 0.8730385164051355,
+      "f1_candidate_ci95": [
+        0.5625,
+        0.9141856893242014
+      ],
+      "f1_difference": 0.0012436446102637166,
+      "f1_difference_ci95": [
+        -0.02365669124950918,
+        0.03781901240413744
+      ],
+      "f1_difference_item_level_ci95": [
+        -0.016648179630842846,
+        0.019015047481201915
+      ],
+      "per_link_post": [
+        {
+          "n_samples": 315,
+          "f1_difference": -0.001931427830708432
+        },
+        {
+          "n_samples": 152,
+          "f1_difference": 0.05612670186162827
+        },
+        {
+          "n_samples": 40,
+          "f1_difference": 0.0
+        },
+        {
+          "n_samples": 29,
+          "f1_difference": -0.022167487684729092
+        },
+        {
+          "n_samples": 29,
+          "f1_difference": 0.0
+        },
+        {
+          "n_samples": 23,
+          "f1_difference": -0.054545454545454564
+        },
+        {
+          "n_samples": 20,
+          "f1_difference": -0.05833333333333335
+        },
+        {
+          "n_samples": 20,
+          "f1_difference": 0.0
+        },
+        {
+          "n_samples": 18,
+          "f1_difference": 0.0
+        },
+        {
+          "n_samples": 16,
+          "f1_difference": 0.0
+        },
+        {
+          "n_samples": 15,
+          "f1_difference": 0.0
+        },
+        {
+          "n_samples": 9,
+          "f1_difference": 0.0
+        }
+      ],
+      "resamples": 10000,
+      "seed": 42,
+      "correct_only_reference": 20,
+      "correct_only_candidate": 21,
+      "mcnemar_exact_p": 1.0
+    },
+    "rag - tfidf": {
+      "n_samples": 686,
+      "n_link_posts": 12,
+      "f1_reference": 0.8046647230320699,
+      "f1_reference_ci95": [
+        0.36955685618729095,
+        0.8637536721470418
+      ],
+      "f1_candidate": 0.8730385164051355,
+      "f1_candidate_ci95": [
+        0.5625,
+        0.9141856893242014
+      ],
+      "f1_difference": 0.0683737933730656,
+      "f1_difference_ci95": [
+        0.04567342968678602,
+        0.20369426226023982
+      ],
+      "f1_difference_item_level_ci95": [
+        0.03250764083408633,
+        0.10563221453719827
+      ],
+      "per_link_post": [
+        {
+          "n_samples": 315,
+          "f1_difference": 0.04432500042256138
+        },
+        {
+          "n_samples": 152,
+          "f1_difference": 0.11484948140652673
+        },
+        {
+          "n_samples": 40,
+          "f1_difference": 0.0
+        },
+        {
+          "n_samples": 29,
+          "f1_difference": 0.09437386569872963
+        },
+        {
+          "n_samples": 29,
+          "f1_difference": 0.0
+        },
+        {
+          "n_samples": 23,
+          "f1_difference": 0.045454545454545414
+        },
+        {
+          "n_samples": 20,
+          "f1_difference": 0.10576923076923073
+        },
+        {
+          "n_samples": 20,
+          "f1_difference": 0.0
+        },
+        {
+          "n_samples": 18,
+          "f1_difference": 0.0
+        },
+        {
+          "n_samples": 16,
+          "f1_difference": 0.0
+        },
+        {
+          "n_samples": 15,
+          "f1_difference": 0.0
+        },
+        {
+          "n_samples": 9,
+          "f1_difference": 0.0
+        }
+      ],
+      "resamples": 10000,
+      "seed": 42,
+      "correct_only_reference": 61,
+      "correct_only_candidate": 106,
+      "mcnemar_exact_p": 0.0006186947801814253
+    }
+  },
+  "found_by_votes": {
+    "2": {
+      "comments": 32,
+      "baseline": 0.46875,
+      "rag": 0.75,
+      "rag_no_rationales": 0.78125,
+      "random_examples": 0.6875,
+      "tfidf": 0.5625
+    },
+    "3": {
+      "comments": 311,
+      "baseline": 0.8231511254019293,
+      "rag": 0.9067524115755627,
+      "rag_no_rationales": 0.9035369774919614,
+      "random_examples": 0.9196141479099679,
+      "tfidf": 0.8295819935691319
+    }
+  },
+  "person_decides": {
+    "found": 0.9591836734693877,
+    "mistakes": 0.04081632653061224,
+    "precision": 0.9591836734693877,
+    "f1": 0.9591836734693877,
+    "read": 0.2434402332361516,
+    "found_reading_at_random": 0.9183885965881563,
+    "mistakes_reading_at_random": 0.1146971074977263
+  },
+  "new_words": {
+    "all": {
+      "swaps": 127,
+      "comments": 109,
+      "found": {
+        "alone": 0.8661417322834646,
+        "examples": 0.905511811023622,
+        "explanation": 1.0,
+        "explanation_examples": 0.9763779527559056,
+        "tfidf": 0.6850393700787402
+      },
+      "differences": {
+        "explanation - alone": {
+          "difference": 0.13385826771653545,
+          "ci95": [
+            0.078125,
+            0.1967245385310442
+          ]
+        },
+        "explanation - examples": {
+          "difference": 0.09448818897637795,
+          "ci95": [
+            0.04411764705882353,
+            0.15447154471544716
+          ]
+        },
+        "examples - alone": {
+          "difference": 0.03937007874015748,
+          "ci95": [
+            -0.015625,
+            0.0967741935483871
+          ]
+        },
+        "explanation_examples - explanation": {
+          "difference": -0.023622047244094488,
+          "ci95": [
+            -0.05384615384615385,
+            0.0
+          ]
+        },
+        "explanation - tfidf": {
+          "difference": 0.31496062992125984,
+          "ci95": [
+            0.23140495867768596,
+            0.40336134453781514
+          ]
+        }
+      }
+    },
+    "crime_accusation": {
+      "swaps": 47,
+      "comments": 44,
+      "found": {
+        "alone": 0.7872340425531915,
+        "examples": 0.851063829787234,
+        "explanation": 1.0,
+        "explanation_examples": 0.9361702127659575,
+        "tfidf": 0.723404255319149
+      },
+      "differences": {
+        "explanation - alone": {
+          "difference": 0.2127659574468085,
+          "ci95": [
+            0.10204081632653061,
+            0.3404255319148936
+          ]
+        },
+        "explanation - examples": {
+          "difference": 0.14893617021276595,
+          "ci95": [
+            0.06,
+            0.2608695652173913
+          ]
+        },
+        "examples - alone": {
+          "difference": 0.06382978723404255,
+          "ci95": [
+            -0.021739130434782608,
+            0.1590909090909091
+          ]
+        },
+        "explanation_examples - explanation": {
+          "difference": -0.06382978723404255,
+          "ci95": [
+            -0.14583333333333334,
+            0.0
+          ]
+        },
+        "explanation - tfidf": {
+          "difference": 0.2765957446808511,
+          "ci95": [
+            0.15217391304347827,
+            0.40816326530612246
+          ]
+        }
+      }
+    },
+    "other_insults": {
+      "swaps": 80,
+      "comments": 72,
+      "found": {
+        "alone": 0.9125,
+        "examples": 0.9375,
+        "explanation": 1.0,
+        "explanation_examples": 1.0,
+        "tfidf": 0.6625
+      },
+      "differences": {
+        "explanation - alone": {
+          "difference": 0.0875,
+          "ci95": [
+            0.03369850187265919,
+            0.15584415584415584
+          ]
+        },
+        "explanation - examples": {
+          "difference": 0.0625,
+          "ci95": [
+            0.012658227848101266,
+            0.1232876712328767
+          ]
+        },
+        "examples - alone": {
+          "difference": 0.025,
+          "ci95": [
+            -0.04878048780487805,
+            0.09212821297429587
+          ]
+        },
+        "explanation_examples - explanation": {
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "explanation - tfidf": {
+          "difference": 0.3375,
+          "ci95": [
+            0.23253686897334092,
+            0.44871794871794873
+          ]
+        }
+      }
+    },
+    "pilot_words": {
+      "swaps": 51,
+      "comments": 48,
+      "found": {
+        "alone": 0.8431372549019608,
+        "examples": 0.9019607843137255,
+        "explanation": 1.0,
+        "explanation_examples": 0.9803921568627451,
+        "tfidf": 0.6274509803921569
+      },
+      "differences": {
+        "explanation - alone": {
+          "difference": 0.1568627450980392,
+          "ci95": [
+            0.059970588235294144,
+            0.2653061224489796
+          ]
+        },
+        "explanation - examples": {
+          "difference": 0.09803921568627451,
+          "ci95": [
+            0.02,
+            0.1875
+          ]
+        },
+        "examples - alone": {
+          "difference": 0.058823529411764705,
+          "ci95": [
+            -0.057692307692307696,
+            0.17647058823529413
+          ]
+        },
+        "explanation_examples - explanation": {
+          "difference": -0.0196078431372549,
+          "ci95": [
+            -0.061224489795918366,
+            0.0
+          ]
+        },
+        "explanation - tfidf": {
+          "difference": 0.37254901960784315,
+          "ci95": [
+            0.24074074074074073,
+            0.5098039215686274
+          ]
+        }
+      }
+    },
+    "new_in_test": {
+      "swaps": 76,
+      "comments": 70,
+      "found": {
+        "alone": 0.881578947368421,
+        "examples": 0.9078947368421053,
+        "explanation": 1.0,
+        "explanation_examples": 0.9736842105263158,
+        "tfidf": 0.7236842105263158
+      },
+      "differences": {
+        "explanation - alone": {
+          "difference": 0.11842105263157894,
+          "ci95": [
+            0.05263157894736842,
+            0.19480519480519481
+          ]
+        },
+        "explanation - examples": {
+          "difference": 0.09210526315789473,
+          "ci95": [
+            0.02631578947368421,
+            0.17073973042361992
+          ]
+        },
+        "examples - alone": {
+          "difference": 0.02631578947368421,
+          "ci95": [
+            -0.02531645569620253,
+            0.08002702702702663
+          ]
+        },
+        "explanation_examples - explanation": {
+          "difference": -0.02631578947368421,
+          "ci95": [
+            -0.06578947368421052,
+            0.0
+          ]
+        },
+        "explanation - tfidf": {
+          "difference": 0.27631578947368424,
+          "ci95": [
+            0.17333333333333334,
+            0.38461538461538464
+          ]
+        }
+      }
+    },
+    "harmless_marked": {
+      "alone": {
+        "marked": 25,
+        "total": 130
+      },
+      "explanation": {
+        "marked": 79,
+        "total": 130
+      },
+      "known_insult": {
+        "marked": 18,
+        "total": 130
+      },
+      "tfidf": {
+        "marked": 26,
+        "total": 130
+      }
+    },
+    "answers_without_label": 0
+  }
+}

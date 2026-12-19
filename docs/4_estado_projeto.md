@@ -68,15 +68,22 @@ Engano é um comentário normal marcado como ofensa.
 - Com uma pessoa decidindo quando RAG e TF-IDF discordam: 95% achadas, 5% de enganos e 32%
   dos comentários lidos. A conta supõe que ela sempre acerta.
 
-O teste final de ofensividade foi executado, com exemplos parecidos e sorteados, e o resultado
-ainda não foi aberto.
+## Resultado do teste final
 
-A apresentação está em `apresentacao/apresentacao.pdf`.
+Os resultados foram abertos e o método não muda mais. Números completos em `12_decisoes.md`,
+na entrada "Resultado do teste final".
+
+- Exemplos acham mais ofensas (79% para 89%), mas aumentam os enganos (3% para 15%). O F1 quase
+  não mudou, e o critério de 6 pontos não foi atingido.
+- Exemplos parecidos e sorteados empataram. Os *rationales* não fizeram diferença.
+- A explicação da palavra nova levou a 100% das ofensas, contra 91% com exemplos e 87% sem nada.
+  Em troca, a IA marcou 79 de 130 frases que só citavam a palavra.
+- Com uma pessoa decidindo a dúvida: 96% achadas, 4% de enganos, 24% dos comentários lidos.
+
+A apresentação está em `apresentacao/apresentacao.pdf`, ainda com os números da validação.
 
 ## Etapas seguintes
 
-1. Revisar as palavras inventadas, as explicações e as frases inofensivas, e rodar o
-   Experimento 3.
-2. Abrir todos os resultados do teste de uma vez.
-3. Ler 50 erros sorteados.
-4. Trocar os números da apresentação e escrever o texto.
+1. Ler 50 erros sorteados do RAG.
+2. Trocar os números da apresentação.
+3. Escrever o texto.

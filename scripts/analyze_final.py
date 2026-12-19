@@ -70,6 +70,7 @@ def analyze_new_words(records: pd.DataFrame, words: list[dict[str, Any]]) -> dic
         ("examples", "explanation"),
         ("alone", "examples"),
         ("explanation", "explanation_examples"),
+        ("tfidf", "explanation"),
     ]
     groups = {
         "all": table,
@@ -121,7 +122,8 @@ def main() -> None:
     if table.isna().any().any():
         parser.error("Faltam respostas: rode o experimento até o fim.")
     table = table.astype(int)
-    table["tfidf"] = train_baseline(get_split(frame, "train")).predict(items.comment)
+    trained = train_baseline(get_split(frame, "train"))
+    table["tfidf"] = trained.predict(items.comment)
     systems = list(table.columns)
     table["y_true"], table["link_post"] = items.offensive_label, items.link_post
     table["majority"] = table[["baseline", "rag", "tfidf"]].sum(axis=1).ge(2).astype(int)
@@ -138,6 +140,11 @@ def main() -> None:
     ]
     material = json.loads(Path("prompts/new_words_v1.json").read_text(encoding="utf-8"))
     new_words = pd.read_json(args.new_words_run_dir / "predictions.jsonl", lines=True)
+    without_context = new_words[new_words["mode"].eq("alone")]
+    tfidf = without_context.assign(
+        mode="tfidf", offensive_label=trained.predict(without_context.text)
+    )
+    new_words = pd.concat([new_words, tfidf], ignore_index=True)
     result = {
         "split": args.split,
         "comments": len(table),
